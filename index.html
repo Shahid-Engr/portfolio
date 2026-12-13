@@ -1,568 +1,917 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shahid Nawaz Khan — IoT &amp; Connected-Device Engineer</title>
-<meta name="description" content="Shahid Nawaz Khan — IoT and connected-device engineer. Raspberry Pi and embedded Linux, secure MQTT and edge gateways, Android companion apps, BLE and wireless firmware.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shahid Nawaz Khan — IoT, Embedded, Cloud &amp; Automation Engineer</title>
+<meta name="description" content="Shahid Nawaz Khan builds connected products end to end: Raspberry Pi and firmware, secure MQTT and backends, AWS and DevOps, Android apps, PLC/SCADA and solar PV design.">
+<meta property="og:title" content="Shahid Nawaz Khan — IoT, Embedded, Cloud & Automation Engineer">
+<meta property="og:description" content="From the device in the field to the cloud and the app in your pocket.">
+<meta name="theme-color" content="#ECECEA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@1,700;1,800;1,900&family=Poppins:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:        #0E1713;   /* deep soldermask green-charcoal */
-    --bg-raise:  #14211B;   /* raised card */
-    --line:      #24362C;   /* hairlines */
-    --copper:    #D9A441;   /* ENIG gold / copper accent */
-    --copper-dim:#8A6A2F;
-    --silk:      #E9EFEA;   /* silkscreen white */
-    --silk-dim:  #9DB0A4;   /* muted text */
-    --maxw: 1080px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{animation:none!important;transition:none!important}
-  }
-  body{
-    background:var(--bg);
-    color:var(--silk);
-    font-family:"IBM Plex Sans",system-ui,sans-serif;
-    font-size:16.5px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:var(--copper);color:#10130C}
-  a{color:var(--copper);text-decoration:none}
-  a:hover{text-decoration:underline}
-  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:2px}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .mono{font-family:"IBM Plex Mono",monospace}
+:root{
+  --bg:#ECECEA; --bg-2:#E4E5E2; --card:#F7F7F2; --ink:#1F2022; --ink-2:#3C3F42; --grey:#7D817F; --grey-2:#B5B8B5;
+  --line:rgba(31,32,34,.09); --dark:#252928; --dark-2:#1C1F1E; --dline:rgba(236,236,234,.06);
+  --disp:"Inter Tight","Helvetica Neue",Arial,sans-serif; --body:"Poppins",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --nav-h:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:var(--body);color:var(--ink);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img,svg,canvas{display:block}
+:focus-visible{outline:3px solid #8A8E8B;outline-offset:3px}
+.mono{font-family:var(--mono)}
+.grid-bg{background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px}
 
-  /* ---------- Header ---------- */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(14,23,19,.88);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.04em;color:var(--silk)}
-  .logo .dot{color:var(--copper)}
-  nav ul{display:flex;gap:26px;list-style:none}
-  nav a{color:var(--silk-dim);font-size:.92rem;font-weight:500}
-  nav a:hover{color:var(--silk);text-decoration:none}
-  @media(max-width:680px){nav ul{gap:14px}nav a{font-size:.82rem}}
+/* ================= INTRO ================= */
+.intro{position:fixed;inset:0;z-index:500;overflow:hidden;transition:opacity .55s ease,visibility .55s}
+.intro.gone{opacity:0;visibility:hidden}
+.intro .band{position:absolute;left:-10%;right:-10%;top:30%;height:30%;background:#B6B8B6;transform:rotate(-8deg);transform-origin:center}
+.intro .tape-v{position:absolute;top:-10%;bottom:-10%;left:5%;width:58px;background:var(--ink);transform:rotate(-11deg);overflow:hidden}
+.intro .tape-v div{position:absolute;left:50%;top:0;writing-mode:vertical-rl;transform:translateX(-50%);font-family:var(--disp);font-style:italic;font-weight:700;font-size:21px;letter-spacing:.06em;color:#CFD1CF;white-space:nowrap;animation:tv 16s linear infinite}
+@keyframes tv{to{transform:translate(-50%,-50%)}}
+.intro .tape-h{position:absolute;left:-10%;right:-10%;bottom:12%;height:66px;background:var(--ink);transform:rotate(-8deg)}
+.intro .ring{position:absolute;right:-4%;top:7%;width:min(36vw,380px);aspect-ratio:1;border-radius:50%;border:16px dashed var(--ink);display:grid;place-items:center;animation:spin 22s linear infinite}
+.intro .ring span{font-family:var(--disp);font-style:italic;font-weight:700;font-size:clamp(16px,2vw,24px);transform:rotate(58deg);letter-spacing:.04em}
+@keyframes spin{to{transform:rotate(360deg)}}
+.intro .tag{position:absolute;left:40px;top:32px;background:var(--card);padding:6px 10px;font-family:var(--disp);font-weight:800;font-style:italic;font-size:13px;letter-spacing:.06em;z-index:2}
+.intro .tag i{color:var(--grey)}
+.intro .center{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.intro .logo{display:inline-grid;place-items:center;width:112px;height:90px;background:var(--card);border:3px solid var(--ink);box-shadow:8px 8px 0 #5E615F;font-family:var(--disp);font-style:italic;font-weight:900;font-size:50px;letter-spacing:-.02em;transform:rotate(-2deg);animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.3) rotate(-14deg);opacity:0}}
+.intro .hi{margin-top:26px;font-family:var(--disp);font-style:italic;font-weight:900;font-size:clamp(22px,3vw,34px);letter-spacing:.01em;animation:up .6s .35s both}
+.intro .sub{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--ink-2);margin-top:6px;animation:up .6s .5s both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.intro .load{position:absolute;left:50%;top:64%;transform:translateX(-50%);width:180px;height:8px;background:var(--grey-2);z-index:2}
+.intro .load i{position:absolute;inset:0;width:0;background:var(--ink);animation:ld 2.2s ease forwards}
+@keyframes ld{to{width:100%}}
+.intro .skip{position:absolute;right:24px;bottom:24px;z-index:3;padding:10px 16px;border:1.5px solid var(--ink);background:var(--bg);font-family:var(--mono);font-size:12.5px;font-weight:700}
+.intro .skip span{color:var(--grey);margin-left:12px}
 
-  /* ---------- Hero ---------- */
-  .hero{padding:88px 0 72px;position:relative;overflow:hidden}
-  .eyebrow{
-    font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--copper);
-    letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;
-  }
-  h1{
-    font-family:"Chakra Petch",sans-serif;font-weight:700;
-    font-size:clamp(2.1rem,5.4vw,3.5rem);line-height:1.12;letter-spacing:-.01em;
-    max-width:20ch;
-  }
-  h1 em{font-style:normal;color:var(--copper)}
-  .hero p.lead{max-width:58ch;color:var(--silk-dim);margin-top:22px;font-size:1.06rem}
-  .hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
-  .btn{
-    display:inline-block;padding:13px 26px;border-radius:4px;
-    font-weight:600;font-size:.95rem;border:1px solid var(--copper);
-    transition:transform .15s ease, background .15s ease;
-  }
-  .btn-solid{background:var(--copper);color:#13160D}
-  .btn-solid:hover{transform:translateY(-2px);text-decoration:none}
-  .btn-ghost{color:var(--copper)}
-  .btn-ghost:hover{background:rgba(217,164,65,.08);text-decoration:none}
+/* ================= TOP NAV ================= */
+.scene-nav{position:fixed;left:0;right:0;top:0;height:var(--nav-h);z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:var(--bg);border-bottom:1px solid rgba(31,32,34,.12)}
+.sn-side{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em}
+.sn-side .sep{opacity:.5}
+.key{width:30px;height:30px;display:grid;place-items:center;background:var(--ink);color:var(--bg);box-shadow:4px 4px 0 var(--grey-2);font-size:12px;transition:transform .12s}
+.key:hover{transform:translate(-1px,-1px)}
+.key:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--grey-2)}
+.key:disabled{opacity:.35;cursor:default;transform:none}
+.pad-btn{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:54px;height:54px;background:var(--ink);color:var(--bg);box-shadow:5px 5px 0 var(--grey-2);display:grid;place-items:center;transition:width .25s ease}
+.pad-btn .dpad{display:grid;grid-template-columns:repeat(3,8px);grid-template-rows:repeat(3,8px);font-size:7px;line-height:8px;text-align:center}
+.pad-btn .dpad i{font-style:normal}
+.pad-btn .name{display:none;font-family:var(--disp);font-style:italic;font-weight:900;font-size:18px;letter-spacing:.02em}
+.pad-btn:hover{width:150px}
+.pad-btn:hover .dpad{display:none}.pad-btn:hover .name{display:block}
+.counter{display:none!important;position:fixed;left:26px;bottom:22px;z-index:150;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;display:flex;gap:10px;align-items:center;mix-blend-mode:difference;color:#E8E8E6}
+.counter b{font-size:13px}
 
-  .spec-strip{
-    margin-top:56px;border:1px solid var(--line);border-radius:6px;
-    background:var(--bg-raise);
-    display:grid;grid-template-columns:repeat(4,1fr);
-  }
-  .spec{padding:18px 22px;border-right:1px solid var(--line)}
-  .spec:last-child{border-right:none}
-  .spec .k{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--silk-dim);letter-spacing:.1em;text-transform:uppercase}
-  .spec .v{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:1.02rem;margin-top:4px}
-  @media(max-width:760px){
-    .spec-strip{grid-template-columns:1fr 1fr}
-    .spec:nth-child(2){border-right:none}
-    .spec:nth-child(1),.spec:nth-child(2){border-bottom:1px solid var(--line)}
-  }
+/* ================= DECK ================= */
+.deck{position:fixed;inset:var(--nav-h) 0 0 0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;visibility:hidden;transform:translateX(100%);transition:transform .75s cubic-bezier(.7,0,.2,1),visibility 0s .75s;scrollbar-width:thin}
+.slide.prev{transform:translateX(-100%)}
+.slide.active{visibility:visible;transform:none;transition:transform .75s cubic-bezier(.7,0,.2,1),visibility 0s}
+.slide.dark{background-color:var(--dark);color:#EDEDEA;background-image:linear-gradient(var(--dline) 1px,transparent 1px),linear-gradient(90deg,var(--dline) 1px,transparent 1px);background-size:56px 56px}
+.inner{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:56px;padding:56px clamp(24px,6vw,96px) 96px clamp(24px,6vw,96px)}
+.kicker{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.h-big{font-family:var(--disp);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;font-size:clamp(40px,min(6.2vw,10.5vh),96px);margin-top:22px}
+.h-big em{display:block;font-style:italic;color:#7E8381;text-shadow:3px 3px 0 var(--ink)}
+.dark .h-big em{color:#8C918F;text-shadow:3px 3px 0 #0f1110}
+.lead{margin-top:20px;max-width:44ch;color:var(--ink-2);font-size:15.5px}
+.dark .lead{color:#C7CAC8}
+.work .stripe{display:none}
+.stripe{position:absolute;top:44px;right:clamp(40px,8vw,120px);width:min(400px,34vw);height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 16px,#B9BBB9 16px 26px);z-index:1}
+.dark .stripe{background:repeating-linear-gradient(90deg,#EDEDEA 0 16px,#6E7270 16px 26px)}
 
-  /* ---------- Trace divider ---------- */
-  .trace{display:block;width:100%;height:64px;color:var(--copper-dim);opacity:.85}
+/* bottom marquee */
+.marq{position:sticky;bottom:0;width:102%;margin:-62px 0 0 -1%;background:var(--ink);color:var(--bg);overflow:hidden;z-index:4;transform:rotate(-.7deg) translateY(6px);border-top:3px solid #9A9D9B}
+.marq .tr{display:flex;width:max-content;animation:mq 30s linear infinite}
+.marq span{font-family:var(--disp);font-style:italic;font-weight:800;font-size:clamp(17px,1.7vw,24px);letter-spacing:.01em;padding:9px 0 12px;white-space:nowrap;text-transform:uppercase}
+.marq span i{margin:0 22px;color:#9A9D9B;font-style:normal}
+.marq.mono span{font-family:var(--mono);font-style:normal;font-weight:700;font-size:13px;letter-spacing:.12em;padding:10px 0}
+@keyframes mq{to{transform:translateX(-50%)}}
+.dark .marq{background:#EDEDEA;color:var(--ink);border-top-color:#6E7270}
 
-  /* ---------- Sections ---------- */
-  section{padding:68px 0}
-  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:40px;flex-wrap:wrap}
-  .sec-head h2{
-    font-family:"Chakra Petch",sans-serif;font-weight:600;
-    font-size:clamp(1.5rem,3vw,2rem);
-  }
-  .sec-head .ref{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--copper);letter-spacing:.1em}
+/* vertical tape */
+.vtape{position:absolute;top:-6%;bottom:-6%;width:44px;background:var(--ink);overflow:hidden;z-index:2;pointer-events:none}
+.vtape div{position:absolute;left:50%;top:0;writing-mode:vertical-rl;font-family:var(--disp);font-style:italic;font-weight:700;font-size:17px;letter-spacing:.08em;color:#C9CCCA;white-space:nowrap;transform:translateX(-50%);animation:tv 26s linear infinite}
+.vtape.l{left:-4px;transform:rotate(-3deg)}
+.vtape.r{right:24px;top:6%;bottom:auto;height:58%;transform:rotate(4deg);background:#EDEDEA}
+.vtape.r div{color:var(--ink);font-family:var(--mono);font-style:normal;font-weight:700;font-size:13px}
 
-  /* services */
-  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  @media(max-width:920px){.grid-4{grid-template-columns:1fr 1fr}}
-  @media(max-width:540px){.grid-4{grid-template-columns:1fr}}
-  .card{
-    background:var(--bg-raise);border:1px solid var(--line);border-radius:6px;
-    padding:24px;transition:border-color .15s ease, transform .15s ease;
-  }
-  .card:hover{border-color:var(--copper-dim);transform:translateY(-3px)}
-  .card h3{font-family:"Chakra Petch",sans-serif;font-size:1.02rem;font-weight:600;margin-bottom:10px}
-  .card p{color:var(--silk-dim);font-size:.92rem}
-  .pad{
-    width:14px;height:14px;border-radius:50%;
-    border:3px solid var(--copper);background:var(--bg);
-    margin-bottom:16px;
-  }
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:14px;padding:16px 22px;background:var(--ink);color:var(--bg);font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;box-shadow:6px 6px 0 #9EA19F;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #9EA19F}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #9EA19F}
+.btn.light{background:var(--card);color:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.dark .btn{background:#EDEDEA;color:var(--ink);box-shadow:6px 6px 0 #5E6260}
 
-  /* projects */
-  .proj{
-    border:1px solid var(--line);border-radius:6px;background:var(--bg-raise);
-    padding:30px;margin-bottom:22px;
-    display:grid;grid-template-columns:1fr 250px;gap:30px;
-  }
-  @media(max-width:760px){.proj{grid-template-columns:1fr}}
-  .proj h3{font-family:"Chakra Petch",sans-serif;font-size:1.16rem;font-weight:600;margin-bottom:6px}
-  .proj .client{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--silk-dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
-  .proj dl{display:grid;gap:12px}
-  .proj dt{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--copper);letter-spacing:.12em;text-transform:uppercase}
-  .proj dd{color:var(--silk-dim);font-size:.94rem;margin-top:2px}
-  .result{
-    align-self:start;
-    border:1px solid var(--copper-dim);border-radius:6px;padding:20px;
-    background:rgba(217,164,65,.05);
-  }
-  .result .k{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--copper);letter-spacing:.12em;text-transform:uppercase}
-  .result .v{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:1.5rem;line-height:1.25;margin-top:6px}
-  .result .d{color:var(--silk-dim);font-size:.85rem;margin-top:8px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .tag{
-    font-family:"IBM Plex Mono",monospace;font-size:.72rem;
-    border:1px solid var(--line);border-radius:3px;padding:4px 9px;color:var(--silk-dim);
-  }
-  details.more{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
-  details.more summary{
-    cursor:pointer;list-style:none;
-    font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--copper);letter-spacing:.08em;
-  }
-  details.more summary::before{content:"+ ";font-weight:600}
-  details.more[open] summary::before{content:"− "}
-  details.more summary::-webkit-details-marker{display:none}
-  details.more ul{margin:12px 0 0 18px;color:var(--silk-dim);font-size:.9rem;display:grid;gap:8px}
+/* ================= HOME ================= */
+.home .inner{grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding-left:clamp(70px,8vw,120px)}
+.id-tag{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.16em}
+.id-tag b{background:var(--ink);color:var(--bg);padding:5px 9px;white-space:nowrap}
+.home h1{font-family:var(--disp);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.03em;font-size:clamp(46px,min(6.6vw,11.5vh),104px);margin-top:22px}
+.home h1 em{display:block;color:#7E8381;text-shadow:4px 4px 0 var(--ink)}
+.home .lead{margin-top:26px}
+.home .tips{margin-top:30px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;line-height:2}
+.home .tips span{display:block;color:var(--grey)}
+.stage{position:relative;height:min(640px,calc(100vh - 220px));min-height:440px}
+.circle{position:absolute;left:12%;top:4%;width:min(62%,420px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(31,32,34,.22) 10px 12px),var(--bg);box-shadow:14px 10px 0 #3A3D3C}
+.portrait{position:absolute;left:24%;bottom:-2%;width:min(46%,330px);aspect-ratio:3/3.5;z-index:2;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:top}
+.portrait .ph{position:absolute;inset:8% 6% 0;background:var(--card);border:2px solid var(--ink);box-shadow:8px 8px 0 #3A3D3C;display:grid;place-items:center;text-align:center}
+.portrait .ph b{font-family:var(--disp);font-style:italic;font-weight:900;font-size:clamp(60px,7vw,100px);line-height:1;letter-spacing:-.03em}
+.portrait .ph span{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--grey);margin-top:6px}
+.talk{position:absolute;left:4%;top:4%;z-index:4;display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--bg);padding:14px 18px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;box-shadow:5px 5px 0 #6E7270;text-decoration:none}
+.talk::after{content:"";position:absolute;right:-20px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left:14px solid var(--ink)}
+.talk:hover{transform:translate(-2px,-2px)}
+.hcard{position:absolute;z-index:5;width:min(236px,44%);background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:12px 14px 12px;display:grid;grid-template-columns:30px 1fr 16px;gap:10px;align-items:center;text-align:left;transition:transform .15s}
+.hcard:hover{transform:translate(-3px,-3px)}
+.hcard .ic{width:28px;height:28px}
+.hcard small{display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em}
+.hcard strong{display:block;font-family:var(--body);font-weight:600;font-size:14px;line-height:1.2;margin-top:2px}
+.hcard .ck{font-size:15px}
+.hcard .bar{grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.hcard .bar i{flex:1;height:8px;background:var(--ink);position:relative;overflow:hidden}
+.hcard .bar i::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:repeating-linear-gradient(115deg,var(--card) 0 3px,var(--ink) 3px 6px);animation:sl 2.6s linear infinite}
+.hcard .bar u{width:11px;height:11px;border:2px dotted var(--ink);border-radius:50%;animation:spin 2s linear infinite}
+@keyframes sl{from{left:-30%}to{left:100%}}
+.c1{right:0;top:12%}.c2{left:0;top:52%}.c3{right:0;bottom:6%}
 
-  /* skills */
-  .skills{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:680px){.skills{grid-template-columns:1fr}}
-  .skill-group h3{font-family:"Chakra Petch",sans-serif;font-size:.95rem;font-weight:600;color:var(--copper);margin-bottom:12px;letter-spacing:.03em}
-  .skill-group{background:var(--bg-raise);border:1px solid var(--line);border-radius:6px;padding:22px}
-  .skill-group p{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--silk-dim)}
+/* ================= ABOUT (scratch) ================= */
+.ab-line{margin-top:26px;max-width:390px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em}
+.ab-facts{margin-top:22px;display:grid;gap:8px;max-width:420px}
+.ab-facts div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(31,32,34,.25);padding-bottom:6px;font-size:14px}
+.ab-facts b{font-family:var(--mono);font-size:12.5px}
+.scratch-wrap{justify-self:center;width:min(480px,100%)}
+.scratch{position:relative;aspect-ratio:1/1;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:var(--card);overflow:hidden;touch-action:none}
+.under{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+  background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(31,32,34,.05) 12px 24px),var(--card)}
+.under .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sticker{border:2px solid var(--ink);background:var(--bg);padding:8px 10px;transform:rotate(-4deg);box-shadow:4px 4px 0 var(--ink);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em}
+.sticker strong{display:block;font-family:var(--disp);font-style:italic;font-weight:900;font-size:22px;letter-spacing:-.01em}
+.sticker.b{transform:rotate(5deg);background:var(--ink);color:var(--bg);box-shadow:4px 4px 0 #9EA19F}
+.under .who{background:var(--ink);color:var(--bg);padding:16px 18px;box-shadow:6px 6px 0 #9EA19F}
+.under .who small{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#B9BCBA}
+.under .who strong{display:block;font-family:var(--disp);font-style:italic;font-weight:900;font-size:clamp(26px,3vw,36px);line-height:1;margin:6px 0 8px}
+.under .who p{font-size:13.5px;line-height:1.5;color:#DADCDA}
+.under .stars{font-size:22px;letter-spacing:6px;opacity:.6}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;transition:opacity .6s}
+.scratch.done canvas{opacity:0;pointer-events:none}
+.sc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em}
+.sc-foot button{background:var(--ink);color:var(--bg);padding:10px 12px;display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;font-weight:700}
+.sc-hint{font-family:var(--mono);font-size:11.5px;color:var(--grey);margin-top:12px}
+.badge-rot{position:absolute;right:clamp(30px,6vw,80px);top:28px;width:96px;height:96px;z-index:2;animation:spin 18s linear infinite}
+.badge-rot text{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.2em;fill:#8D918F}
 
-  /* about + contact */
-  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
-  @media(max-width:760px){.about-grid{grid-template-columns:1fr}}
-  .about-grid p{color:var(--silk-dim);margin-bottom:14px}
-  .fact-list{list-style:none;display:grid;gap:10px}
-  .fact-list li{display:flex;gap:10px;align-items:baseline;font-size:.93rem;color:var(--silk-dim)}
-  .fact-list li::before{content:"▸";color:var(--copper);font-size:.8rem}
+/* ================= TOOLKIT ================= */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:560px}
+.tchip{display:flex;gap:8px;align-items:center;padding:8px 11px;border:2px solid #EDEDEA;font-family:var(--mono);font-size:12px;font-weight:700;color:#EDEDEA;transition:transform .12s,background .12s;cursor:grab;user-select:none}
+.tchip i{font-style:normal;color:#8D918F;font-weight:600}
+.tchip:hover{transform:translate(-1px,-1px)}
+.tchip[aria-pressed="true"]{background:#EDEDEA;color:var(--ink)}
+.tchip[aria-pressed="true"] i{color:var(--grey)}
+.tchip.dragging{opacity:.4}
+.frame{border:3px solid #EDEDEA;padding:12px;background:repeating-linear-gradient(135deg,#EDEDEA 0 6px,#C9CCCA 6px 12px);box-shadow:12px 12px 0 #151716;max-width:520px;width:100%;justify-self:center;transform:rotate(.6deg)}
+.frame-bar{display:flex;justify-content:space-between;background:var(--ink);color:#EDEDEA;padding:11px 12px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em}
+.frame-in{margin:12px 0;background:var(--card);color:var(--ink);border:3px dashed var(--ink);padding:30px 26px;min-height:240px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;transition:background .2s}
+.frame-in.over{background:#DFE6DE}
+.frame-in small{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em}
+.frame-in h3{font-family:var(--disp);font-style:italic;font-weight:800;font-size:clamp(32px,3.6vw,52px);line-height:1;margin:14px 0 12px;letter-spacing:-.02em}
+.frame-in p{font-size:14px;line-height:1.55;color:var(--ink-2);max-width:30ch}
+.frame-in .proof{margin-top:10px;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--grey);letter-spacing:.06em}
+.pix{width:96px;height:96px}
+.pix rect{fill:var(--ink)}
+.frame-foot{background:var(--ink);color:#EDEDEA;padding:11px 12px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em}
+.swap{animation:swap .35s ease}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}}
 
-  .contact-box{
-    border:1px solid var(--copper-dim);border-radius:8px;
-    background:linear-gradient(180deg, rgba(217,164,65,.07), rgba(217,164,65,.02));
-    padding:48px 36px;text-align:center;
-  }
-  .contact-box h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(1.5rem,3vw,2rem);margin-bottom:12px}
-  .contact-box p{color:var(--silk-dim);max-width:54ch;margin:0 auto 28px}
-  .contact-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:26px}
-  .contact-links a{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--silk-dim)}
-  .contact-links a:hover{color:var(--copper)}
+/* ================= METHOD (book) ================= */
+.book{background:var(--ink);padding:14px;box-shadow:12px 12px 0 #8A8E8B;max-width:520px;width:100%;justify-self:center}
+.book-top{display:flex;justify-content:space-between;color:#EDEDEA;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;padding:4px 4px 12px}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:4px;perspective:1400px;min-height:360px}
+.pg{position:relative;padding:22px 18px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.pg.left{background:repeating-linear-gradient(135deg,#C5C8C5 0 14px,#D3D5D2 14px 28px);box-shadow:inset -12px 0 16px -10px rgba(0,0,0,.35)}
+.pg.right{background:var(--card);transform-origin:left center}
+.pg.right.flip{animation:flip .6s ease}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(-88deg);filter:brightness(.8)}51%{transform:rotateY(-88deg)}100%{transform:rotateY(0)}}
+.pg small{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em}
+.pg .pix{width:120px;height:120px;align-self:center}
+.pg .pix rect{fill:#3C403E}
+.pg h3{font-family:var(--disp);font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(30px,3vw,42px);line-height:.95;letter-spacing:-.02em;margin:14px 0 12px;overflow-wrap:anywhere}
+.pg p{font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.pg .out{margin-top:12px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;border-top:1.5px solid var(--ink);padding-top:8px}
+.book-ctrl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:14px}
+.book-ctrl .nb{border:1.5px solid #EDEDEA;color:#EDEDEA;padding:8px 10px;font-family:var(--mono);font-size:11px;font-weight:700}
+.book-ctrl .nb:disabled{opacity:.35;cursor:default}
+.chaps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chaps button{width:32px;height:32px;border:1.5px solid #EDEDEA;color:#EDEDEA;font-family:var(--mono);font-size:11px;font-weight:700}
+.chaps button[aria-pressed="true"]{background:#EDEDEA;color:var(--ink)}
 
-  footer{border-top:1px solid var(--line);padding:26px 0;margin-top:40px}
-  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--silk-dim)}
+/* ================= PROJECTS ================= */
+.work .inner{grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:44px;align-items:start;padding-top:44px}
+.pfilt{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.pfilt button{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:6px 9px;border:1.5px solid var(--ink);background:var(--card)}
+.pfilt button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.carts{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:calc(100vh - 560px);min-height:170px;overflow-y:auto;padding:2px 12px 12px 2px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.cart{position:relative;display:grid;grid-template-columns:16px 1fr;gap:8px;text-align:left;padding:10px 10px 10px 8px;background:#D5D7D4;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);min-height:84px;transition:transform .12s}
+.cart:hover{transform:translate(-2px,-2px)}
+.cart .rib{background:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 5px);opacity:.55}
+.cart small{display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em}
+.cart strong{display:block;font-family:var(--mono);font-size:12.5px;font-weight:700;line-height:1.25;margin:4px 0 6px}
+.cart span{display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em}
+.cart[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.cart[aria-pressed="true"] .rib{background:repeating-linear-gradient(180deg,var(--bg) 0 2px,transparent 2px 5px)}
+.player{border:3px solid var(--ink);background:var(--card);box-shadow:10px 10px 0 #8A8E8B}
+.pl-bar{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--bg);padding:10px 14px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em}
+.screen{background:#141716;position:relative;border-bottom:3px solid var(--ink);overflow-x:auto;background-image:linear-gradient(rgba(236,236,234,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(236,236,234,.05) 1px,transparent 1px);background-size:20px 20px}
+.screen svg{width:100%;min-width:560px;height:auto;padding:16px 10px 6px}
+.screen .cap{position:absolute;right:12px;top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#8D918F}
+.dg-node rect{fill:#1F2422;stroke:#DADCD9;stroke-width:1.5}
+.dg-node.hot rect{fill:#EDEDEA;stroke:#EDEDEA}
+.dg-node .l{font-family:var(--mono);font-size:11px;font-weight:700;fill:#EDEDEA}
+.dg-node .s{font-family:var(--mono);font-size:9.5px;fill:#9FA3A1}
+.dg-node.hot .l{fill:#1F2022}.dg-node.hot .s{fill:#5B5F5D}
+.dg-edge{fill:none;stroke:#BFC2BF;stroke-width:1.6;stroke-dasharray:5 6;animation:flow 1.2s linear infinite}
+.dg-lbl{font-family:var(--mono);font-size:9.5px;font-weight:700;fill:#EDEDEA}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.pl-body{padding:16px 20px 20px}
+.pl-body small{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pl-body h3{font-family:var(--disp);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.3vw,32px);line-height:1.05;letter-spacing:-.01em;margin:6px 0 8px}
+.pl-body p{font-size:14px;color:var(--ink-2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{background:#DCDDDA;font-family:var(--mono);font-size:10.5px;font-weight:700;padding:5px 8px}
+.pl-act{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.pl-act .out{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;border:2px solid var(--ink);padding:9px 12px}
+.details{display:none;margin-top:14px;border-top:2px solid var(--ink);padding-top:12px}
+.details.open{display:block}
+.details h4{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;margin-top:10px}
+.details ul{margin:6px 0 0 18px;font-size:13.5px;color:var(--ink-2);display:grid;gap:3px}
+
+/* ================= LOG ================= */
+.log{display:grid;gap:14px;max-width:640px;width:100%;justify-self:center}
+.entry{display:grid;grid-template-columns:auto 1fr;background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.entry .yr{background:var(--ink);color:var(--bg);padding:14px 12px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.entry .tx{padding:14px 16px}
+.entry small{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--grey)}
+.entry strong{display:block;font-family:var(--disp);font-style:italic;font-weight:800;font-size:21px;line-height:1.1;margin:3px 0 4px;text-transform:uppercase}
+.entry p{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.entry.now{box-shadow:6px 6px 0 #8A8E8B}
+.edu-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.edu-row .entry .tx{padding:12px 14px}
+.edu-row strong{font-size:17px}
+
+/* ================= CONTACT ================= */
+.mail{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.mail a{font-family:var(--disp);font-style:italic;font-weight:800;font-size:clamp(20px,2.2vw,30px);text-decoration:none;border-bottom:3px solid currentColor;word-break:break-all}
+.mail button{border:1.5px solid #EDEDEA;padding:7px 10px;font-family:var(--mono);font-size:11px;font-weight:700;color:#EDEDEA}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;max-width:460px}
+.socials a{display:flex;justify-content:space-between;padding:12px 14px;border:1.5px solid rgba(237,237,234,.45);text-decoration:none;font-family:var(--mono);font-size:12.5px;font-weight:700;transition:background .15s}
+.socials a:hover{background:rgba(237,237,234,.08)}
+.form{border:3px solid #EDEDEA;background:var(--dark-2);box-shadow:12px 12px 0 #151716;max-width:520px;width:100%;justify-self:center}
+.form .frame-bar{background:#EDEDEA;color:var(--ink)}
+.form form{padding:20px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#B9BCBA}
+.form input,.form select,.form textarea{font:inherit;font-family:var(--body);font-size:15px;color:#EDEDEA;background:#141716;border:1.5px solid rgba(237,237,234,.35);padding:11px;border-radius:0;letter-spacing:0}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:#EDEDEA}
+.form textarea{min-height:110px;resize:vertical}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .note{font-family:var(--mono);font-size:10.5px;color:#9FA3A1}
+.form .btn{justify-self:start}
+
+/* ================= MENU ================= */
+.menu{position:fixed;inset:0;z-index:300;background:var(--ink);color:#EDEDEA;display:none;overflow:auto;padding:30px clamp(20px,5vw,70px) 40px}
+.menu.open{display:block;animation:swap .3s ease}
+.menu-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em}
+.menu-top button{border:1.5px solid #EDEDEA;padding:8px 12px;font-family:var(--mono);font-size:12px;font-weight:700}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:34px}
+.menu-grid button{text-align:left;border:2px solid #EDEDEA;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:background .15s,color .15s}
+.menu-grid button:hover,.menu-grid button[aria-current="true"]{background:#EDEDEA;color:var(--ink)}
+.menu-grid small{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em}
+.menu-grid strong{font-family:var(--disp);font-style:italic;font-weight:900;font-size:34px;text-transform:uppercase;line-height:1}
+.menu-grid span span{font-size:13px;opacity:.7}
+
+
+/* ================= CUSTOM CURSOR ================= */
+html.cc,html.cc *{cursor:none!important}
+html.cc input,html.cc textarea,html.cc select{cursor:text!important}
+#cur{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;will-change:transform;opacity:0;transition:opacity .2s}
+#cur.on{opacity:1}
+#cur svg{position:absolute;left:0;top:0;transition:transform .12s ease,opacity .12s}
+#cur .hand{opacity:0;transform:scale(.6)}
+#cur.link .arrow{opacity:0;transform:scale(.6)}
+#cur.link .hand{opacity:1;transform:none}
+#cur.down svg{transform:scale(.82)}
+#cur.link.down .hand{transform:scale(.82) translateY(2px)}
+#cur.text{opacity:0}
+#trail{position:fixed;inset:0;z-index:9999;pointer-events:none}
+/* ================= RESPONSIVE ================= */
+@media (max-width:1080px){
+  .inner,.home .inner,.work .inner{grid-template-columns:minmax(0,1fr);gap:40px;padding:40px 28px 110px 28px}
+  .home .inner{padding-left:70px}
+  .stage{height:auto;min-height:0;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+  .carts{max-height:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stripe,.badge-rot,.vtape.r{display:none}
+}
+@media (max-width:700px){
+  :root{--nav-h:62px}
+  body{font-size:15px}
+  .scene-nav{padding:0 14px}
+  .sn-side .lbl{display:none}
+  .pad-btn{top:6px;width:48px;height:48px}
+  .inner,.home .inner,.work .inner{padding:30px 18px 110px 18px}
+  .home .inner{padding-left:46px}
+  .vtape.l{width:32px}.vtape.l div{font-size:13px}
+  .stage{aspect-ratio:auto;height:540px}
+  .circle{left:6%;width:76%}
+  .portrait{left:16%;width:62%}
+  .hcard{width:64%}
+  .c1{top:2%}.c2{top:44%}.c3{bottom:0}
+  .talk{left:auto;right:0;top:auto;bottom:-56px}
+  .talk::after{display:none}
+  .carts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spread{grid-template-columns:1fr;min-height:0}
+  .pg.left{min-height:150px;flex-direction:row;align-items:center}
+  .pg.left .pix{width:90px;height:90px}
+  .edu-row,.socials,.form .two{grid-template-columns:1fr}
+  .counter{display:none}
+  .frame-in{grid-template-columns:1fr;padding:22px 18px}
+  .frame-in .pix{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
-<body>
+<body class="grid-bg">
 
-<header>
-  <div class="wrap nav">
-    <div class="logo">SNK<span class="dot">●</span>ENGINEERING</div>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+<div id="cur" aria-hidden="true"><svg class="arrow" id="curArrow"></svg><svg class="hand" id="curHand"></svg></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+<!-- ============ INTRO ============ -->
+<div class="intro grid-bg" id="intro" role="dialog" aria-label="Introduction">
+  <div class="band"></div>
+  <div class="tape-v"><div>SHAHID NAWAZ / EMBED / CONNECT / DEPLOY / AUTOMATE / SHAHID NAWAZ / EMBED / CONNECT / DEPLOY / AUTOMATE / SHAHID NAWAZ / EMBED / CONNECT / DEPLOY / AUTOMATE /</div></div>
+  <div class="tape-h"></div>
+  <div class="ring"><span>DEVICE / CLOUD / CONTROL</span></div>
+  <div class="tag">SHAHID NAWAZ <i>/ FIELD SYSTEM</i></div>
+  <div class="center"><div class="logo">SN</div><div class="hi">HI, I AM SHAHID NAWAZ KHAN.</div><div class="sub">EMBED / CONNECT / DEPLOY</div></div>
+  <div class="load"><i></i></div>
+  <button class="skip" id="skipIntro">Skip intro<span>ESC</span></button>
+</div>
+
+<!-- ============ NAV ============ -->
+<nav class="scene-nav" aria-label="Slide navigation">
+  <div class="sn-side"><button class="key" id="prevBtn" aria-label="Previous slide">◀</button><span class="lbl">LEFT KEY <span class="sep">|</span> PREVIOUS SLIDE</span></div>
+  <button class="pad-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false"><span class="dpad" aria-hidden="true"><i></i><i>▲</i><i></i><i>◀</i><i>■</i><i>▶</i><i></i><i>▼</i><i></i></span><span class="name">SHAHID.</span></button>
+  <div class="sn-side"><span class="lbl">RIGHT KEY <span class="sep">|</span> NEXT SLIDE</span><button class="key" id="nextBtn" aria-label="Next slide">▶</button></div>
+</nav>
+<div class="counter" aria-hidden="true"><b id="cNum">01</b>/ <span id="cTot">07</span><span id="cName">HOME</span></div>
+
+<div class="menu" id="menu" role="dialog" aria-label="All slides">
+  <div class="menu-top"><span>SHAHID NAWAZ / ALL SLIDES</span><button id="menuClose">CLOSE ✕</button></div>
+  <div class="menu-grid" id="menuGrid"></div>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- ============ 01 HOME ============ -->
+<section class="slide home grid-bg" id="home" data-name="Home" data-desc="Who I am">
+  <div class="vtape l" aria-hidden="true"><div>EMBED / CONNECT / DEPLOY / AUTOMATE / EMBED / CONNECT / DEPLOY / AUTOMATE / EMBED / CONNECT / DEPLOY / AUTOMATE / EMBED / CONNECT / DEPLOY / AUTOMATE /</div></div>
+  <div class="inner">
+    <div>
+      <div class="id-tag"><b>SN / 01</b>IOT · EMBEDDED · CLOUD ENGINEER</div>
+      <h1>Shahid<em>Nawaz Khan.</em></h1>
+      <p class="lead">I build connected products end to end: firmware and Raspberry Pi software on the device, secure MQTT and backends, AWS infrastructure, the Android app, and the PLC/SCADA control on the plant floor.</p>
+      <div style="margin-top:30px"><button class="btn" data-go="work">Explore projects <span aria-hidden="true">↗</span></button></div>
+      <div class="tips">EMBED / CONNECT / DEPLOY<span>CHOOSE A CARD TO EXPLORE</span></div>
+    </div>
+    <div class="stage">
+      <div class="circle" aria-hidden="true"></div>
+      <div class="portrait">
+        <div class="ph"><div><b>SN.</b><span>SHAHID NAWAZ KHAN</span></div></div>
+        <!-- Add your photo: upload "photo.png" (cut-out, transparent background works best) or "photo.jpg" next to index.html -->
+        <img src="photo.png" alt="Shahid Nawaz Khan" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='photo.jpg'}else{this.remove()}" onload="this.previousElementSibling.remove()" style="position:relative">
+      </div>
+      <button class="talk" data-go="contact">LET'S TALK <span aria-hidden="true">↗</span></button>
+      <button class="hcard c1" data-go="toolkit" data-tool="0">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+        <span><small>01 / DEVICES</small><strong>Raspberry Pi &amp; firmware</strong></span><span class="ck">✓</span>
+        <span class="bar"><i></i><u></u></span>
+      </button>
+      <button class="hcard c2" data-go="toolkit" data-tool="10">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 18z"/></svg>
+        <span><small>02 / CLOUD</small><strong>AWS, DevOps &amp; backends</strong></span><span class="ck">✓</span>
+        <span class="bar"><i></i><u></u></span>
+      </button>
+      <button class="hcard c3" data-go="toolkit" data-tool="15">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+        <span><small>03 / AUTOMATION</small><strong>PLC / SCADA &amp; solar PV</strong></span><span class="ck">✓</span>
+        <span class="bar"><i></i><u></u></span>
+      </button>
+    </div>
   </div>
-</header>
+  <div class="marq" aria-hidden="true"><div class="tr"><span>IoT engineer<i>✦</i>Raspberry Pi<i>✦</i>AWS &amp; DevOps<i>✦</i>Secure MQTT<i>✦</i>Android apps<i>✦</i>PLC / SCADA<i>✦</i></span><span>IoT engineer<i>✦</i>Raspberry Pi<i>✦</i>AWS &amp; DevOps<i>✦</i>Secure MQTT<i>✦</i>Android apps<i>✦</i>PLC / SCADA<i>✦</i></span></div></div>
+</section>
 
-<main>
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">// IoT &amp; Connected-Device Engineer — Islamabad, Pakistan</p>
-      <h1>From the device in the <em>field</em> to the backend — and the app in your pocket.</h1>
-      <p class="lead">
-        I'm <strong style="color:var(--silk)">Shahid Nawaz Khan</strong>. I build connected devices that work reliably
-        in the field — the software on the Raspberry Pi or gateway, the secure link to your backend, the dashboards,
-        and the mobile app that sets it all up — delivered by one engineer you can actually reach.
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-solid" href="#contact">Start a project</a>
-        <a class="btn btn-ghost" href="#projects">See my work</a>
-      </div>
-
-      <div class="spec-strip" role="list" aria-label="Quick facts">
-        <div class="spec" role="listitem"><div class="k">Coverage</div><div class="v">Silicon → Cloud</div></div>
-        <div class="spec" role="listitem"><div class="k">Featured case studies</div><div class="v">7 projects</div></div>
-        <div class="spec" role="listitem"><div class="k">Core stack</div><div class="v">Linux · Go · MQTT · Kotlin</div></div>
-        <div class="spec" role="listitem"><div class="k">Availability</div><div class="v">Open to work</div></div>
+<!-- ============ 02 ABOUT ============ -->
+<section class="slide grid-bg" id="about" data-name="About" data-desc="Scratch to discover">
+  <div class="stripe" aria-hidden="true"></div>
+  <svg class="badge-rot" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="cp" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#cp">BUILDER / DEBUGGER / ENGINEER / </textPath></text><text x="44" y="56" style="font-size:16px;fill:#8D918F">✦</text></svg>
+  <div class="inner">
+    <div>
+      <div class="kicker">01 / About me</div>
+      <h2 class="h-big">Scratch<em>to reveal.</em></h2>
+      <p class="lead">Scratch the card to find out who's behind the work.</p>
+      <div class="ab-line"><span>ABOUT ME / FIELD CARD</span><span id="revealPct">0% REVEALED</span></div>
+      <div class="ab-facts">
+        <div><span>Projects delivered</span><b>70+</b></div>
+        <div><span>Countries served</span><b>20+</b></div>
+        <div><span>Years hands-on</span><b>6+</b></div>
+        <div><span>On time (Freelancer.com)</span><b>98%</b></div>
       </div>
     </div>
-  </section>
-
-  <!-- signature copper-trace divider -->
-  <div class="wrap" aria-hidden="true">
-    <svg class="trace" viewBox="0 0 1080 64" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <path d="M0 32 H180 L210 12 H420 L450 32 H640 L670 52 H880 L910 32 H1080" stroke="currentColor" stroke-width="2"/>
-      <circle cx="210" cy="12" r="5" fill="var(--bg)" stroke="currentColor" stroke-width="3"/>
-      <circle cx="450" cy="32" r="5" fill="var(--bg)" stroke="currentColor" stroke-width="3"/>
-      <circle cx="670" cy="52" r="5" fill="var(--bg)" stroke="currentColor" stroke-width="3"/>
-      <circle cx="910" cy="32" r="5" fill="var(--bg)" stroke="currentColor" stroke-width="3"/>
-    </svg>
+    <div class="scratch-wrap">
+      <div class="scratch" id="scratch">
+        <div class="under">
+          <div class="row"><div class="sticker">✦<strong>SILICON</strong>TO CLOUD</div><div class="sticker b">✳<strong>BUILT</strong>FOR THE FIELD</div></div>
+          <div class="who"><small>SHAHID / ABOUT ME 01</small><strong>The engineer</strong><p>Electrical engineer (MS Renewable Energy) who started in cement-plant PLCs and SCADA, then moved into connected products. Today I own the whole chain: firmware, Raspberry Pi services, secure MQTT, AWS, the Android app and the control system. Based in Islamabad, working remotely worldwide.</p></div>
+        </div>
+        <canvas id="scratchCv" aria-hidden="true"></canvas>
+      </div>
+      <div class="sc-foot"><span id="scPct">SCRATCH 0% / 60%</span><button id="revealBtn">Reveal without scratching <span aria-hidden="true">→</span></button></div>
+      <p class="sc-hint">Click and drag, or swipe, to scratch.</p>
+    </div>
   </div>
+</section>
 
-  <!-- ================= SERVICES ================= -->
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head"><span class="ref mono">[01]</span><h2>What I build</h2></div>
-      <div class="grid-4">
-        <div class="card">
-          <div class="pad" aria-hidden="true"></div>
-          <h3>Raspberry Pi &amp; Embedded Linux</h3>
-          <p>Raspberry Pi and Ubuntu gateways in Python, Go and Bash — systemd services, NetworkManager, ModemManager, BlueZ, udev, headless provisioning, multi-WAN failover across Ethernet, Wi-Fi and LTE.</p>
-        </div>
-        <div class="card">
-          <div class="pad" aria-hidden="true"></div>
-          <h3>Secure Device-to-Backend</h3>
-          <p>mTLS MQTT (Mosquitto) with per-site certificate authorities and per-node access rules, Docker, Tailscale, live dashboards, central event collection with offline queuing, secret-free OTA updates.</p>
-        </div>
-        <div class="card">
-          <div class="pad" aria-hidden="true"></div>
-          <h3>Mobile &amp; Companion Apps</h3>
-          <p>Android apps in Kotlin / Jetpack Compose that set up and manage hardware over encrypted BLE, plus Flutter and Electron + React interfaces over BLE, Modbus or MQTT.</p>
-        </div>
-        <div class="card">
-          <div class="pad" aria-hidden="true"></div>
-          <h3>Firmware &amp; Automation</h3>
-          <p>BLE and wireless firmware on ESP32, Nordic nRF, TI and PhyPlus — ESP-IDF, Zephyr, FreeRTOS, ultra-low-power, OTA — and Delta PLC control systems in structured text.</p>
-        </div>
+<!-- ============ 03 TOOLKIT ============ -->
+<section class="slide dark" id="toolkit" data-name="Toolkit" data-desc="Tools with a purpose">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="vtape r" aria-hidden="true"><div>PYTHON / GO / AWS / MQTT / DOCKER / PLC / PYTHON / GO / AWS / MQTT / DOCKER / PLC / PYTHON / GO / AWS / MQTT / DOCKER / PLC /</div></div>
+  <div class="inner">
+    <div>
+      <div class="kicker">02 / The toolkit</div>
+      <h2 class="h-big">Tools<em>on the bench.</em></h2>
+      <p class="lead">Tap a tool, or drag it into the frame, to see what I use it for.</p>
+      <div class="chips" id="chips" role="group" aria-label="Choose a tool"></div>
+    </div>
+    <div class="frame">
+      <div class="frame-bar"><span id="eqNo">EQUIPPED / 01</span><span>+</span></div>
+      <div class="frame-in" id="drop" aria-live="polite"></div>
+      <div class="frame-foot">DRAG OR TAP TO SWAP / SHAHID TOOLKIT</div>
+    </div>
+  </div>
+  <div class="marq mono" aria-hidden="true"><div class="tr"><span>[ 01 ] :: [ 18 ] :: FIRMWARE / LINUX / CLOUD / DEVOPS / CONTROL /&nbsp;</span><span>[ 01 ] :: [ 18 ] :: FIRMWARE / LINUX / CLOUD / DEVOPS / CONTROL /&nbsp;</span><span>[ 01 ] :: [ 18 ] :: FIRMWARE / LINUX / CLOUD / DEVOPS / CONTROL /&nbsp;</span><span>[ 01 ] :: [ 18 ] :: FIRMWARE / LINUX / CLOUD / DEVOPS / CONTROL /&nbsp;</span></div></div>
+</section>
+
+<!-- ============ 04 METHOD ============ -->
+<section class="slide grid-bg" id="method" data-name="Method" data-desc="How I work" style="background-color:#DCDEDB">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="inner">
+    <div>
+      <div class="kicker">03 / The method</div>
+      <h2 class="h-big">Read<em>the manual.</em></h2>
+      <p class="lead">The process I follow when I join an existing product: from reading the brief to a tested, documented release.</p>
+    </div>
+    <div class="book">
+      <div class="book-top"><span>SHAHID / FIELD MANUAL</span><span id="chapLbl">CHAPTER 01 / 07</span></div>
+      <div class="spread">
+        <div class="pg left"><small id="procLbl">PROCESS / 01</small><svg class="pix" id="bookPix" viewBox="0 0 8 8" aria-hidden="true"></svg><small id="frameLbl">FRAME / 01</small></div>
+        <article class="pg right" id="bookPage" aria-live="polite"></article>
+      </div>
+      <div class="book-ctrl"><button class="nb" id="bPrev">← PREV</button><div class="chaps" id="chaps" role="group" aria-label="Choose a chapter"></div><button class="nb" id="bNext">NEXT →</button></div>
+    </div>
+  </div>
+  <div class="marq mono" aria-hidden="true"><div class="tr"><span>// RELIABLE / SECURE / DOCUMENTED / TESTED / RELIABLE / SECURE / DOCUMENTED / TESTED /&nbsp;</span><span>// RELIABLE / SECURE / DOCUMENTED / TESTED / RELIABLE / SECURE / DOCUMENTED / TESTED /&nbsp;</span></div></div>
+</section>
+
+<!-- ============ 05 WORK ============ -->
+<section class="slide work grid-bg" id="work" data-name="Projects" data-desc="Selected work">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="inner">
+    <div>
+      <div class="kicker">04 / Selected work</div>
+      <h2 class="h-big">Real<em>projects.</em></h2>
+      <p class="lead">Pick a cartridge to load a project. Each one shows its system diagram and the story behind it.</p>
+      <div class="pfilt" id="pfilt" role="group" aria-label="Filter projects"></div>
+      <div class="carts" id="carts" role="group" aria-label="Projects"></div>
+    </div>
+    <article class="player" id="player" aria-live="polite"></article>
+  </div>
+  <div class="marq mono" aria-hidden="true"><div class="tr"><span>▶ PLAY / DEVICE / BACKEND / CLOUD / CONTROL / DEVICE / BACKEND / CLOUD / CONTROL /&nbsp;</span><span>▶ PLAY / DEVICE / BACKEND / CLOUD / CONTROL / DEVICE / BACKEND / CLOUD / CONTROL /&nbsp;</span></div></div>
+</section>
+
+<!-- ============ 06 LOG ============ -->
+<section class="slide grid-bg" id="log" data-name="Experience" data-desc="Work & education">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="inner">
+    <div>
+      <div class="kicker">05 / Experience</div>
+      <h2 class="h-big">The<em>logbook.</em></h2>
+      <p class="lead">From maintaining PLCs in a cement plant to shipping connected products and cloud infrastructure for clients worldwide.</p>
+      <div style="margin-top:30px;display:flex;gap:16px;flex-wrap:wrap">
+        <a class="btn" href="Shahid_Nawaz_Khan_CV.pdf" target="_blank" rel="noopener">Download CV <span aria-hidden="true">↓</span></a>
+        <a class="btn light" href="https://www.linkedin.com/in/engrr-shahid-khan/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
-  </section>
-
-  <!-- ================= PROJECTS ================= -->
-  <section id="projects">
-    <div class="wrap">
-      <div class="sec-head"><span class="ref mono">[02]</span><h2>Selected projects</h2></div>
-
-      <!-- PROJECT 1 -->
-      <article class="proj">
-        <div>
-          <h3>Headless Raspberry Pi Network Provisioning System with BLE Android App, Multi-Interface Failover and Cellular Support</h3>
-          <p class="client">IoT fleet deployment · Raspberry Pi + Go + Kotlin / Jetpack Compose</p>
-          <dl>
-            <div><dt>Problem</dt><dd>Pi-based devices ship with no monitor, keyboard or known network. Getting them online meant editing SD cards by hand, which non-technical users can't do at scale, and there was no reliable way to manage wired, Wi-Fi and cellular links once deployed.</dd></div>
-            <div><dt>Solution</dt><dd>A complete headless provisioning system I built end to end: an Android app (Kotlin / Jetpack Compose) sets up Wi-Fi over BLE through an AES-GCM encrypted channel keyed by a per-device PIN; a Go daemon manages Ethernet &gt; Wi-Fi &gt; LTE priority with per-interface health checks and automatic failover; and Python / Bash services on the Pi handle Bluetooth, cellular control and fleet features.</dd></div>
-          </dl>
-          <details class="more">
-            <summary>Full technical details</summary>
-            <ul>
-              <li>Encrypted onboarding at the application layer over BLE GATT (BlueZ) — secure without a pairing step</li>
-              <li>Cellular modem control through ModemManager; network configuration through NetworkManager; services run under systemd</li>
-              <li>USB reset key, event log with backup and restore, and automatic fallback to a USB Bluetooth adapter (udev)</li>
-              <li>Device names itself from its MAC and turns Bluetooth off once provisioned</li>
-              <li>Permission-tiered app screens to view interface IPs and set Ethernet to DHCP or static</li>
-              <li>Delivered as modular, documented source with a flashing guide, setup guide and flow diagrams; Soracom LTE ready</li>
-            </ul>
-          </details>
-          <div class="tags">
-            <span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Go</span><span class="tag">Bash / systemd</span>
-            <span class="tag">BlueZ BLE/GATT</span><span class="tag">NetworkManager</span><span class="tag">ModemManager</span>
-            <span class="tag">Kotlin / Jetpack Compose</span><span class="tag">AES-GCM</span><span class="tag">LTE</span>
-          </div>
-        </div>
-        <div class="result">
-          <div class="k">Outcome</div>
-          <div class="v">Blank SD → online in minutes</div>
-          <div class="d">No peripherals needed. Automatic failover across Ethernet, Wi-Fi and cellular, with fleet tools for reset, logging and recovery.</div>
-        </div>
-      </article>
-
-      <!-- PROJECT 2 -->
-      <article class="proj">
-        <div>
-          <h3>HeliosNet — Resilient Multi-Site Edge Network with Automatic Failover, LoRa SOS and Edge AI</h3>
-          <p class="client">Remote-site monitoring platform · Ubuntu gateways + ESP32-S3 nodes + mTLS MQTT</p>
-          <dl>
-            <div><dt>Problem</dt><dd>Remote sites need to stay online and monitored even when their internet link fails — and still be able to raise an emergency alert when every connection and gateway is down.</dd></div>
-            <div><dt>Solution</dt><dd>A complete edge networking system I designed and built. Each gateway (GMKtec M8S / Odroid H4, Ubuntu) continuously scores Ethernet, Starlink, Wi-Fi, dual LTE and Wi-Fi HaLow links and switches on its own measurements. Sites share internet over long-range Wi-Fi HaLow backhaul, ESP32-S3 sensor nodes report over mTLS MQTT, and a central HQ dashboard collects every site's events over Tailscale.</dd></div>
-          </dl>
-          <details class="more">
-            <summary>Full technical details</summary>
-            <ul>
-              <li>Secure by design: a certificate authority per site, mTLS MQTT (Mosquitto) with per-node access rules, one-command node enrolment, over-the-air updates that carry no secrets</li>
-              <li>ESP32-S3 sensor nodes (ESP-IDF): gas (MQ-2 / MQ-4, CO), CO₂, temperature and humidity, vibration, water leak and GPS, with calibration, health monitoring and threshold alerts</li>
-              <li>Emergency SOS over LoRa (Meshtastic) that works with no internet and every gateway off; GPS position shows on any Meshtastic phone</li>
-              <li>Dashboards: Guardian (live links, sensors, alerts) and a central HQ with offline queuing</li>
-              <li>Edge AI: NVIDIA Jetson Orin engine plus a local 3B LLM (llama.cpp) that explains alerts and summarizes events — advisory only, never controls the network</li>
-              <li>One-step deployment: USB auto-installer, or a single setup command each for gateways, consoles and AI nodes, with full deployment documentation</li>
-            </ul>
-          </details>
-          <div class="tags">
-            <span class="tag">Ubuntu</span><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">C / ESP-IDF</span>
-            <span class="tag">Docker</span><span class="tag">MQTT / Mosquitto</span><span class="tag">TLS / PKI</span>
-            <span class="tag">NetworkManager</span><span class="tag">Tailscale</span><span class="tag">LTE / Starlink</span>
-            <span class="tag">Wi-Fi HaLow</span><span class="tag">LoRa / Meshtastic</span><span class="tag">Jetson</span><span class="tag">llama.cpp</span>
-          </div>
-        </div>
-        <div class="result">
-          <div class="k">Outcome</div>
-          <div class="v">3–6 s failover</div>
-          <div class="d">Sites stay online across five link types with stable failback, and SOS alerts still get through with no internet at all.</div>
-        </div>
-      </article>
-
-      <!-- PROJECT 3 -->
-      <article class="proj">
-        <div>
-          <h3>Pizzomat v2.0 — Fully Automated Robotic Pizza Kiosk</h3>
-          <p class="client">European food-tech startup · Delta AS228T PLC + Electron HMI</p>
-          <dl>
-            <div><dt>Problem</dt><dd>A self-service kiosk storing 204 pizzas across 12 columns and 17 rows, baking on demand with dual IR ovens, cutting with an 8-blade press, and delivering through dual pickup windows — with zero human intervention, FIFO plus cloud-booked inventory, and six languages. No off-the-shelf solution existed; every layer had to be engineered from scratch.</dd></div>
-            <div><dt>Solution</dt><dd>Two parallel tracks: on the PLC, eight structured-text function blocks in ISPSoft — a 10-state master state machine, 4-channel PWM thermal control with soft-start for IR lamp protection, a unified FIFO/direct-address slot picker, 3-axis servo motion sequencing, cutter safety interlocks, a prioritized alarm manager, and an HMI watchdog. On the customer side, an eight-screen Electron + React touch HMI with six-language i18n, driven live by PLC state over an 80+ register Modbus TCP map.</dd></div>
-          </dl>
-          <details class="more">
-            <summary>Full technical details</summary>
-            <ul>
-              <li>Modbus Map v1.1 served as the single integration contract — handed to three downstream teams (cloud API, payment terminal, mechanical integration) enabling parallel development</li>
-              <li>Screens: advertising loop, language select, pizza selection, booking-code keypad, payment wait, live baking progress with real oven temperatures, delivery confirmation, fault display</li>
-              <li>34 baking profiles (5 hard-coded + 29 OTA-updatable from cloud); architecture ready for EtherCAT servo integration without rework</li>
-              <li>All function blocks verified on the Delta AS200 simulator: state transitions, PWM ramps, FIFO selection, safety interlocks, alarm escalation</li>
-            </ul>
-          </details>
-          <div class="tags">
-            <span class="tag">Delta AS228T</span><span class="tag">ISPSoft ST</span><span class="tag">Modbus TCP</span>
-            <span class="tag">Servo motion</span><span class="tag">Safety interlocks</span><span class="tag">Electron + React</span>
-            <span class="tag">i18n ×6</span>
-          </div>
-        </div>
-        <div class="result">
-          <div class="k">Outcome</div>
-          <div class="v">3 teams unblocked in parallel</div>
-          <div class="d">Simulation-complete control system; the Modbus integration contract let cloud, payment, and mechanical teams build simultaneously.</div>
-        </div>
-      </article>
-
-      <!-- PROJECT 4 -->
-      <article class="proj">
-        <div>
-          <h3>VESC BLE-UART Bridge — Firmware Port to TI CC2540</h3>
-          <p class="client">Open-source motor controller ecosystem · Embedded C on 8051</p>
-          <dl>
-            <div><dt>Problem</dt><dd>VESC Tool's wireless link existed only for ESP32 and nRF52 — no firmware for the cheap, widely available TI CC2540, which uses a completely different proprietary BLE stack and offers just 8KB of RAM.</dd></div>
-            <div><dt>Solution</dt><dd>A complete firmware port implementing a transparent BLE-to-UART bridge: Nordic UART Service with 128-bit UUIDs and proper CCCD handling, interrupt-driven UART at 115200 baud, an event-based OSAL architecture, and careful buffer management within 20-byte BLE MTU and tight memory constraints.</dd></div>
-          </dl>
-          <details class="more">
-            <summary>Full technical details</summary>
-            <ul>
-              <li>GAP peripheral role with optimized advertising and connection parameter negotiation for low latency</li>
-              <li>Dynamic CCCD table allocation and clock division during idle for power efficiency</li>
-              <li>Delivered with documentation, hardware connection guides, a 12-point test validation suite, and LED status indication</li>
-            </ul>
-          </details>
-          <div class="tags">
-            <span class="tag">TI CC2540</span><span class="tag">BLE-CC254x SDK</span><span class="tag">8051 / IAR</span>
-            <span class="tag">GATT / NUS</span><span class="tag">UART</span><span class="tag">Embedded C</span>
-          </div>
-        </div>
-        <div class="result">
-          <div class="k">Outcome</div>
-          <div class="v">50–80% module cost cut</div>
-          <div class="d">Full VESC Tool compatibility on iOS, Android and desktop, with &lt;20 ms telemetry latency — on hardware a fraction of the price of nRF52 modules.</div>
-        </div>
-      </article>
-
-      <!-- PROJECT 5 -->
-      <article class="proj">
-        <div>
-          <h3>Ultra-Low-Power BLE CO₂ Sensor Firmware</h3>
-          <p class="client">Battery-powered air-quality monitor · PhyPlus PHY6252</p>
-          <dl>
-            <div><dt>Problem</dt><dd>A custom Bluetooth CO₂ sensor had to run for months on a single CR2450 coin cell within a strict 75 µA average budget — starting from a bare SDK example with blocking calls, unreachable advertising, no mode switching, and no data persistence.</dd></div>
-            <div><dt>Solution</dt><dd>Complete firmware on the PHY6252: a dual-mode state machine (5-minute background sampling, 5-second live streaming on connection), a non-blocking OSAL sensor pipeline that never stalls the BLE stack, a circular RAM buffer with flash persistence, and a binary GATT sync protocol for efficient historical transfer — plus a hardware BOM error (wrong SHT40 I²C address variant) diagnosed and resolved through systematic debugging.</dd></div>
-          </dl>
-          <details class="more">
-            <summary>Full technical details</summary>
-            <ul>
-              <li>Automatic recovery to background mode on disconnect, error, or power cycle — data integrity preserved</li>
-              <li>STCC4 CO₂ controller interface debugging across the hardware/software boundary</li>
-              <li>Ready for mobile integration via Flutter app</li>
-            </ul>
-          </details>
-          <div class="tags">
-            <span class="tag">PHY6252</span><span class="tag">PHY62XX SDK</span><span class="tag">OSAL</span>
-            <span class="tag">BLE/GATT</span><span class="tag">SHT40 / STCC4</span><span class="tag">Low-power C</span>
-          </div>
-        </div>
-        <div class="result">
-          <div class="k">Outcome</div>
-          <div class="v">&lt;75 µA average</div>
-          <div class="d">Months of runtime on one coin cell, with reliable background monitoring, live streaming, and lossless data sync.</div>
-        </div>
-      </article>
-
-      <!-- PROJECT 6 -->
-      <article class="proj">
-        <div>
-          <h3>BLE Channel Sounding Child-Proximity Locator</h3>
-          <p class="client">Wearable safety device · Nordic nRF54L15 firmware</p>
-          <dl>
-            <div><dt>Problem</dt><dd>Tracker tags based on RSSI only give a vague "near/far" — the goal was a parent unit and child tag with true distance ranging and an instant out-of-range alarm, with no phone, cloud, or GPS dependency.</dd></div>
-            <div><dt>Solution</dt><dd>From-scratch firmware on the nRF54L15 (Zephyr / nRF Connect SDK) using Bluetooth 6 Channel Sounding for phase/time-based ranging — multiple distance estimators (IFFT, phase-slope), tuned external antenna path for ~40 m line-of-sight, a flash-persisted configurable alarm (10–100 m thresholds), and dual-role BLE streaming distance, RSSI, and magnetometer heading to a phone over custom GATT.</dd></div>
-          </dl>
-          <details class="more">
-            <summary>Full technical details</summary>
-            <ul>
-              <li>Full serial shell for live tuning of threshold, ranging interval, antenna, TX power, estimator and buzzer</li>
-              <li>RSSI fallback that works at full BLE range when Channel Sounding drops — implemented via a vendor-specific controller command to work around an unsupported standard HCI command on the nRF54L15</li>
-              <li>LIS3MDL magnetometer heading with figure-8 hard-iron calibration streamed alongside distance</li>
-              <li>Diagnosed and fixed an I²C sensor-detection quirk and radio-time contention between simultaneous BLE roles</li>
-            </ul>
-          </details>
-          <div class="tags">
-            <span class="tag">nRF54L15</span><span class="tag">Zephyr RTOS</span><span class="tag">Bluetooth 6 Channel Sounding</span>
-            <span class="tag">GATT</span><span class="tag">LIS3MDL</span><span class="tag">C</span>
-          </div>
-        </div>
-        <div class="result">
-          <div class="k">Outcome</div>
-          <div class="v">Real-time true ranging</div>
-          <div class="d">Validated from ~1.5 m out to tens of metres, with a reliable distance-threshold alarm and live telemetry to a phone.</div>
-        </div>
-      </article>
-
-      <!-- PROJECT 7 -->
-      <article class="proj">
-        <div>
-          <h3>ESP32-S3 AI Robotic Arm — Vision-Guided Pick-and-Place</h3>
-          <p class="client">6+ DOF robotic arm · ESP32-S3 + camera + Windows AI server</p>
-          <dl>
-            <div><dt>Problem</dt><dd>A 6+ DOF robotic arm with a gripper is normally driven by fixed, pre-taught coordinates — it can't adapt when a target object moves. Real pick-and-place needs the arm to see where an object is and reach for it, but running vision AI and real-time motion control together is too heavy for a microcontroller alone.</dd></div>
-            <div><dt>Solution</dt><dd>A hybrid architecture split by strength. The ESP32-S3 handles camera streaming, real-time control of all six joints and the gripper, and lightweight on-device inference; a Windows application/server runs the heavier object detection, maps detected objects from camera space into arm coordinates, and streams motion commands back over WiFi — closing the loop from "see the object" to "grasp and place it."</dd></div>
-          </dl>
-          <details class="more">
-            <summary>Full technical details</summary>
-            <ul>
-              <li>ESP32-S3 firmware: camera capture/streaming, coordinated multi-servo motion for 6+ DOF, gripper actuation, and WiFi command interface</li>
-              <li>Hybrid AI: fast on-device inference on the S3 plus heavier detection on the PC server — each task runs where it belongs</li>
-              <li>Windows app/server: object detection, pixel-to-arm coordinate mapping, and a control/monitoring interface with live camera view</li>
-              <li>Closed-loop pick-and-place: detect target → compute reach → grasp → place, adapting to object position</li>
-            </ul>
-          </details>
-          <div class="tags">
-            <span class="tag">ESP32-S3</span><span class="tag">Camera / vision</span><span class="tag">AI object detection</span>
-            <span class="tag">Pick-and-place</span><span class="tag">6+ DOF servos</span><span class="tag">Windows app/server</span>
-            <span class="tag">WiFi</span>
-          </div>
-        </div>
-        <div class="result">
-          <div class="k">Outcome</div>
-          <div class="v">Vision-guided grasping</div>
-          <div class="d">The arm detects an object, computes a reach, and picks and places it autonomously — driven from a Windows control &amp; monitoring interface.</div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ================= SKILLS ================= -->
-  <section id="skills">
-    <div class="wrap">
-      <div class="sec-head"><span class="ref mono">[03]</span><h2>Tools &amp; technologies</h2></div>
-      <div class="skills">
-        <div class="skill-group">
-          <h3>Firmware &amp; RTOS</h3>
-          <p>C / Embedded C · Zephyr RTOS · nRF Connect SDK · ESP-IDF · FreeRTOS · TI OSAL · PHY62XX SDK · BLE-CC254x SDK · OTA &amp; dual-partition rollback · Ultra-low-power design · Bootloaders &amp; NVS/flash persistence</p>
-        </div>
-        <div class="skill-group">
-          <h3>Wireless &amp; Protocols</h3>
-          <p>BLE / GATT service design · Bluetooth 6 Channel Sounding · ESP-NOW mesh · LoRa (SX1262) · LTE (SIM7600, PPP/NAT, Soracom) · Starlink · Wi-Fi HaLow (802.11ah) · LoRa / Meshtastic · Modbus TCP/RTU · UART, SPI, I²C · AES-GCM payload encryption</p>
-        </div>
-        <div class="skill-group">
-          <h3>Embedded Linux &amp; Backend</h3>
-          <p>Raspberry Pi · Ubuntu · Python · Go · Bash · systemd · NetworkManager · ModemManager · BlueZ · udev · Docker · MQTT / Mosquitto · mTLS &amp; PKI · Tailscale · Multi-WAN failover · Web dashboards · NVIDIA Jetson · llama.cpp</p>
-        </div>
-        <div class="skill-group">
-          <h3>Automation &amp; Apps</h3>
-          <p>Delta PLC (ISPSoft, Structured Text) · State machines &amp; servo motion sequencing · Robotic arm control (6+ DOF) · AI vision &amp; pick-and-place · PWM thermal control · Safety interlocks &amp; alarm management · HMI design · Electron + React · Kotlin / Jetpack Compose · Flutter · i18n</p>
-        </div>
+    <div class="log">
+      <div class="entry now"><div class="yr">2023 — NOW</div><div class="tx"><small>REMOTE · SELF-EMPLOYED</small><strong>Freelance Embedded, IoT &amp; Cloud Engineer</strong><p>70+ projects for clients in 20+ countries on Fiverr and Freelancer.com: Raspberry Pi gateways, firmware, backends, AWS environments, Android apps, PLC/SCADA and solar PV design. Preferred Freelancer, 98% on time.</p></div></div>
+      <div class="entry"><div class="yr">2020 — 2022</div><div class="tx"><small>ULTIMATE ENGINEERING CONSULTANTS · PESHAWAR</small><strong>Electrical Engineer</strong><p>Single line diagrams, schematics and load calculations; battery, inverter and protection testing; solar system design.</p></div></div>
+      <div class="entry"><div class="yr">2016 — 2018</div><div class="tx"><small>BESTWAY CEMENT LIMITED · TAXILA</small><strong>Trainee Engineer</strong><p>Programming and maintenance of Siemens and Mitsubishi PLCs, SCADA, and installation of LV/MV equipment.</p></div></div>
+      <div class="edu-row">
+        <div class="entry"><div class="yr">2018–21</div><div class="tx"><small>USPCAS-E, UET PESHAWAR</small><strong>MS Renewable Energy Eng.</strong></div></div>
+        <div class="entry"><div class="yr">2009–13</div><div class="tx"><small>UET PESHAWAR</small><strong>BS Electrical Engineering</strong></div></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ================= ABOUT ================= -->
-  <section id="about">
-    <div class="wrap">
-      <div class="sec-head"><span class="ref mono">[04]</span><h2>About me</h2></div>
-      <div class="about-grid">
-        <div>
-          <p>I'm Shahid Nawaz Khan, a freelance embedded systems and automation engineer based in Islamabad, Pakistan. My work spans the full stack of connected products: Raspberry Pi and Ubuntu edge gateways in Python, Go and Bash, secure device-to-backend messaging over mTLS MQTT, monitoring dashboards, Android companion apps, and firmware on Nordic, Espressif, TI and PhyPlus silicon — plus industrial PLC control systems.</p>
-          <p>What sets my projects apart is end-to-end ownership. I've shipped systems where I wrote the device services, the network failover daemon, the secure messaging layer, the dashboards and the customer-facing app — so there's no finger-pointing between vendors, and the integration just works. I debug across the hardware/software boundary (including catching BOM errors from firmware behavior), document everything I deliver, and design architectures that survive the next phase without a rewrite.</p>
-        </div>
-        <ul class="fact-list">
-          <li>Device · Backend link · Dashboard · App — one engineer, one contract</li>
-          <li>7 featured case studies from real client work</li>
-          <li>Remote work worldwide (English / Urdu)</li>
-          <li>Clear communication, documented deliverables</li>
-          <li>NDA-friendly — confidential work stays confidential</li>
-        </ul>
+<!-- ============ 07 CONTACT ============ -->
+<section class="slide dark" id="contact" data-name="Contact" data-desc="Let's talk">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="inner">
+    <div>
+      <div class="kicker">06 / Contact</div>
+      <h2 class="h-big">Let's<em>build it.</em></h2>
+      <p class="lead">Tell me about the device, the codebase, the cloud setup or the machine. I'll reply with questions, an approach and an honest estimate.</p>
+      <div class="mail"><a href="mailto:engrr.shahidkhan@gmail.com">engrr.shahidkhan@gmail.com</a><button id="copyMail">COPY</button></div>
+      <div class="socials">
+        <a href="https://wa.me/923335287690" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+        <a href="https://www.linkedin.com/in/engrr-shahid-khan/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a href="https://www.freelancer.com/u/EngrCodeDreamer" target="_blank" rel="noopener">Freelancer.com <span>↗</span></a>
+        <a href="https://www.fiverr.com/s/Gz7yyNL" target="_blank" rel="noopener">Fiverr <span>↗</span></a>
       </div>
     </div>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact-box">
-        <p class="eyebrow">// Ready when you are</p>
-        <h2>Have a connected device to build or a project to continue?</h2>
-        <p>Tell me about your project and I'll reply with questions, a rough technical approach, and an honest estimate.</p>
-        <a class="btn btn-solid" href="mailto:engrr.shahidkhan@gmail.com">engrr.shahidkhan@gmail.com</a>
-        <div class="contact-links">
-          <a href="https://wa.me/923335287690" target="_blank" rel="noopener">WhatsApp: +92 333 5287690</a>
-          <a href="https://www.freelancer.com/u/EngrCodeDreamer" target="_blank" rel="noopener">Freelancer.com</a>
-          <a href="https://www.fiverr.com/s/Gz7yyNL" target="_blank" rel="noopener">Fiverr</a>
+    <div class="form">
+      <div class="frame-bar"><span>NEW PROJECT / REQUEST</span><span>RFQ-01</span></div>
+      <form id="rfq">
+        <div class="two">
+          <label>YOUR NAME<input name="name" required autocomplete="name"></label>
+          <label>PROJECT TYPE<select name="type"><option>IoT / Raspberry Pi</option><option>Firmware / PCB</option><option>Backend / Mobile app</option><option>AWS / DevOps</option><option>PLC / SCADA</option><option>Solar PV design</option><option>Full-time role</option></select></label>
         </div>
-      </div>
+        <label>WHAT DO YOU NEED?<textarea name="msg" required placeholder="The product, what exists today, and what you'd like built next."></textarea></label>
+        <button class="btn" type="submit">Send by email <span aria-hidden="true">↗</span></button>
+        <p class="note">Opens your email app with the message filled in.</p>
+      </form>
     </div>
-  </section>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="tr"><span>Let's talk<i>✦</i>Remote worldwide<i>✦</i>Open to full-time roles<i>✦</i>Islamabad · UTC+5<i>✦</i></span><span>Let's talk<i>✦</i>Remote worldwide<i>✦</i>Open to full-time roles<i>✦</i>Islamabad · UTC+5<i>✦</i></span></div></div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Shahid Nawaz Khan — IoT &amp; Connected-Device Engineering</span>
-    <span>REV 2.1 · Designed &amp; built end-to-end</span>
-  </div>
-</footer>
+<script>
+/* ===================== DATA ===================== */
+const PIX={
+ chip:"00111100 01111110 11011011 01111110 01111110 11011011 01111110 00111100",
+ wave:"00000000 00011000 00100100 01000010 10011001 00100100 00011000 00011000",
+ code:"00000000 00100100 01000010 10000001 01000010 00100100 00000000 00000000",
+ server:"11111111 10000001 11111111 10000001 11111111 10000001 11111111 00011000",
+ db:"00111100 11000011 10111101 11000011 10111101 11000011 01111110 00111100",
+ cloud:"00000000 00111000 01111100 01111110 11111111 11111111 01111110 00000000",
+ lock:"00111100 01000010 01000010 11111111 11100111 11100111 11111111 01111110",
+ phone:"01111110 01000010 01000010 01000010 01000010 01000010 01011010 01111110",
+ gear:"00011000 01011010 00111100 11100111 11100111 00111100 01011010 00011000",
+ bolt:"00001100 00011000 00110000 01111110 00001100 00011000 00110000 01000000",
+ book:"01100110 10011001 10011001 10011001 10011001 10011001 11111111 00000000",
+ search:"01111000 10000100 10000100 10000100 01111000 00001100 00000110 00000011",
+ ruler:"11111111 10101011 10101011 10000001 11111111 00000000 00000000 00000000",
+ plug:"00100100 00100100 01111110 01111110 00111100 00011000 00011000 00011000",
+ check:"00000000 00000001 00000011 10000110 11001100 01111000 00110000 00000000",
+ x:"10000001 01000010 00100100 00011000 00011000 00100100 01000010 10000001"
+};
+function pix(name,svg){const rows=PIX[name].split(" ");let r="";rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==="1")r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`}));if(svg){svg.innerHTML=r;return}return `<svg class="pix" viewBox="0 0 8 8" aria-hidden="true">${r}</svg>`}
 
+const TOOLS=[
+ ["Raspberry Pi","chip","Headless provisioning, edge gateways and fleet tools on embedded Linux, running as systemd services.",["pi","helios"]],
+ ["ESP32 / ESP-IDF","wave","Wi-Fi and BLE sensor nodes, LTE gateways and dual-partition OTA with rollback.",["helios","arm","access"]],
+ ["Nordic / Zephyr","wave","BLE firmware on nRF chips, including Bluetooth 6 Channel Sounding for true distance ranging.",["locator"]],
+ ["STM32 · PIC · TI","chip","Bare-metal and RTOS firmware, ultra-low-power designs and custom BLE GATT services.",["co2","vesc"]],
+ ["Python & Bash","code","Device services, automation scripts and the glue that keeps fleets and servers running.",["pi","helios"]],
+ ["Go","code","Small, dependency-free network daemons, such as multi-interface failover with health checks.",["pi"]],
+ ["Node.js & REST","server","Backend APIs and webhooks, with Stripe and SendGrid integrations.",["helios"]],
+ ["PostgreSQL / Supabase","db","Data models, user login and role-based permissions for the platform side.",["helios"]],
+ ["MQTT / Mosquitto","wave","mTLS messaging between devices and backend, with per-node access rules.",["helios"]],
+ ["Docker","server","Packaging gateway and backend services so they deploy in one step.",["helios"]],
+ ["AWS","cloud","VPC, load balancers, Auto Scaling, private encrypted RDS, KMS-encrypted S3, Lambda and Systems Manager.",["awsha","awsad"]],
+ ["CloudFormation","cloud","Infrastructure as code: whole environments, from network to servers, from a single template.",["awsha","awsad"]],
+ ["Security & IAM","lock","Least-privilege IAM, Secrets Manager, Session Manager instead of open SSH/RDP, IMDSv2, PKI and mTLS.",["awsad","pi","helios"]],
+ ["Kotlin / Compose","phone","Android apps that set up and manage hardware over encrypted BLE.",["pi"]],
+ ["React / Electron","code","Touch HMIs and dashboards driven live by device and PLC state.",["pizzomat"]],
+ ["PLC / SCADA","gear","Siemens, Delta, CODESYS, PLCnext, Omron, Mitsubishi and Rockwell, with WinCC and custom HMIs.",["batch","iml","pizzomat"]],
+ ["Solar PV design","bolt","Permit-ready single line diagrams with string, cable and protection sizing to AS/NZS standards.",["solar"]],
+ ["PCB design","chip","KiCad and EasyEDA, from sensor boards to 4-layer controller boards.",["access"]]
+];
+
+const CHAPTERS=[
+ ["Read the brief","search","Go through the written requirements and talk through anything unclear before touching code.","A list of questions and assumptions"],
+ ["Review the code","book","Read the existing project, devices, cloud setup and release process, and use the tools already in place.","A short review: what's solid, what's risky"],
+ ["Estimate honestly","ruler","Split the work into features with time estimates, and flag anything that affects scope early.","Estimates and milestones"],
+ ["Define contracts","plug","Fix the interfaces first: MQTT topics, API endpoints, Modbus maps, BLE services. Then device, backend and app can move in parallel.","An interface spec"],
+ ["Build small","code","Ship working increments across platform, app and devices, with progress updates in plain language.","Tested builds at each milestone"],
+ ["Test for real","check","Soak tests, failover drills, simulators and fault injection, across device, backend and app together.","Test results and known limits"],
+ ["Hand over","book","Clean source, setup and flashing guides, infrastructure as code and flow diagrams.","Docs anyone can continue from"]
+];
+
+const CATS={iot:"IoT & Linux",cloud:"Cloud & DevOps",firmware:"Firmware & PCB",automation:"Automation",energy:"Energy"};
+
+const PROJECTS=[
+ {id:"pi",cat:"iot",title:"Headless Raspberry Pi Provisioning",kind:"IoT fleet",desc:"An Android app sets up Wi-Fi over encrypted BLE, and a Go daemon runs Ethernet > Wi-Fi > LTE failover with cellular control and fleet tools.",
+  tags:["Raspberry Pi","Go","Python","Kotlin","BlueZ","AES-GCM"],out:"Blank SD → online in minutes",
+  det:{p:"Pi devices shipped with no screen, keyboard or known network, and no reliable way to manage wired, Wi-Fi and cellular links after deployment.",b:["Kotlin / Jetpack Compose app; AES-GCM channel keyed by a per-device PIN, no pairing step","Go daemon with per-interface health checks; ModemManager and NetworkManager control","USB reset key, event log with backup/restore, fallback to a USB Bluetooth adapter","Device self-names from its MAC and turns Bluetooth off after setup","Documentation, flashing guide and flow diagrams"]},
+  dg:{n:[["app",20,108,120,"ANDROID APP","Kotlin · Compose",1],["ble",195,108,120,"BLE GATT SVC","Python · BlueZ"],["go",355,108,130,"FAILOVER DAEMON","Go · health checks",1],["eth",515,30,110,"ETHERNET","priority 1"],["wifi",515,108,110,"WI-FI","priority 2"],["lte",515,186,110,"LTE","ModemManager"],["usb",195,200,120,"USB KEY / BT","reset · fallback"]],e:[["app","ble","AES-GCM"],["ble","go",""],["go","eth",""],["go","wifi",""],["go","lte",""],["usb","ble",""]]}},
+ {id:"helios",cat:"iot",title:"HeliosNet Multi-Site Edge Network",kind:"Edge platform",desc:"Ubuntu gateways score five WAN links and fail over in 3–6 s. ESP32-S3 sensor nodes report over mTLS MQTT, with LoRa SOS and a central HQ dashboard.",
+  tags:["Ubuntu","MQTT","mTLS / PKI","Docker","Tailscale","ESP-IDF","LoRa"],out:"3–6 s failover",
+  det:{p:"Remote sites must stay online and monitored when the internet fails, and still raise an alarm when every link and gateway is down.",b:["Gateways (GMKtec M8S / Odroid H4) score Ethernet, Starlink, Wi-Fi, dual LTE and Wi-Fi HaLow","Certificate authority per site, per-node MQTT access rules, one-command enrolment, secret-free OTA","ESP32-S3 nodes: gas, CO₂, temperature/humidity, vibration, leak and GPS","LoRa SOS over Meshtastic works with no internet","Jetson Orin + local 3B LLM explains alerts (advisory only)","USB auto-installer or one command per node"]},
+  dg:{n:[["sens",20,40,125,"SENSOR NODES","ESP32-S3 · ESP-IDF"],["jet",20,180,125,"JETSON AI","edge engine"],["gw",190,108,125,"GATEWAY","Ubuntu · Mosquitto",1],["wan",355,40,130,"WAN SCORER","5 links scored",1],["hq",355,180,125,"HQ DASHBOARD","via Tailscale"],["sos",515,108,110,"LORA SOS","Meshtastic"]],e:[["sens","gw","mTLS"],["jet","gw",""],["gw","wan","3–6 s"],["gw","hq","events"],["gw","sos",""]]}},
+ {id:"awsha",cat:"cloud",title:"Highly Available AWS Web Environment",kind:"AWS · IaC",desc:"One CloudFormation template builds a VPC across two availability zones, an Application Load Balancer with Auto Scaling nginx servers, and a private RDS MySQL database.",
+  tags:["AWS","CloudFormation","VPC","ALB","Auto Scaling","RDS MySQL","Amazon Linux 2023"],out:"Whole stack from 1 template",
+  det:{p:"A web application needed infrastructure that stays up when a server or an availability zone fails, and that can be rebuilt the same way every time.",b:["Single-template VPC spanning 2 availability zones with public and private subnets","Application Load Balancer in front of an Auto Scaling group of nginx servers on Amazon Linux 2023","RDS MySQL in private subnets, encrypted, with no public access","Access through Systems Manager rather than open SSH, with least-privilege IAM"]},
+  dg:{n:[["usr",20,108,110,"USERS","HTTPS"],["alb",170,108,120,"LOAD BALANCER","ALB · 2 AZs",1],["a",330,40,135,"AZ-A · NGINX","Auto Scaling"],["b",330,176,135,"AZ-B · NGINX","Auto Scaling"],["rds",505,108,120,"RDS MYSQL","private · encrypted",1]],e:[["usr","alb",""],["alb","a",""],["alb","b",""],["a","rds",""],["b","rds",""]]}},
+ {id:"awsad",cat:"cloud",title:"Active Directory on AWS",kind:"AWS · Windows",desc:"A Windows Server 2022 domain built with CloudFormation and Systems Manager, with automatic domain join, password and lockout policy, and Group Policy.",
+  tags:["AWS","CloudFormation","Systems Manager","Windows Server 2022","Active Directory","Group Policy"],out:"Domain as code",
+  det:{p:"A company needed a repeatable, secure Active Directory on AWS without hand-configuring servers or exposing RDP.",b:["Domain controller and member servers provisioned by CloudFormation","Systems Manager automation for domain promotion and domain join","Password and lockout policy plus Group Policy applied automatically","Admin access through Session/Fleet Manager; no open RDP ports"]},
+  dg:{n:[["cfn",20,40,130,"CLOUDFORMATION","template",1],["ssm",20,176,130,"SYSTEMS MANAGER","automation"],["dc",200,108,145,"DOMAIN CONTROLLER","Win Server 2022",1],["gpo",400,40,130,"GROUP POLICY","password · lockout"],["mem",400,176,130,"MEMBER SERVERS","auto domain-join"]],e:[["cfn","dc",""],["ssm","dc",""],["dc","gpo",""],["dc","mem",""]]}},
+ {id:"pizzomat",cat:"automation",title:"Pizzomat v2.0 Robotic Pizza Kiosk",kind:"PLC + HMI",desc:"Delta PLC logic for a 204-pizza vending kiosk, plus an eight-screen Electron + React touch HMI in six languages, linked by an 80+ register Modbus TCP map.",
+  tags:["Delta AS228T","Structured Text","Modbus TCP","Electron","React"],out:"3 teams unblocked",
+  det:{p:"A kiosk that bakes, cuts and delivers on demand with no staff, with FIFO and cloud-booked inventory. No off-the-shelf solution existed.",b:["10-state master state machine, 4-channel PWM oven control, 3-axis servo sequencing","Cutter safety interlocks, prioritized alarm manager, HMI watchdog","Modbus Map v1.1 became the contract for the cloud, payment and mechanical teams","Verified on the Delta AS200 simulator"]},
+  dg:{n:[["hmi",20,40,120,"TOUCH HMI","Electron · React"],["cloud",20,180,120,"CLOUD · PAY","partner teams"],["map",185,108,125,"MODBUS MAP","80+ registers",1],["plc",355,108,125,"DELTA AS228T","10-state ST",1],["srv",515,30,110,"3-AXIS SERVO","sequencing"],["oven",515,108,110,"IR OVENS","PWM soft-start"],["cut",515,186,110,"CUTTER","interlocks"]],e:[["hmi","map",""],["cloud","map",""],["map","plc","TCP"],["plc","srv",""],["plc","oven",""],["plc","cut",""]]}},
+ {id:"batch",cat:"automation",title:"Batch Mixing & Bottle Filling",kind:"CODESYS",desc:"A CODESYS machine that fills, heats, mixes and bottles on a conveyor, with recipes, latched alarms, interlocks and a 5-screen HMI, tested with fault injection.",
+  tags:["CODESYS","IEC 61131-3 ST","HMI","PI control","Recipes"],out:"Verified before hardware",
+  det:{p:"The machine had to run safely in auto and manual modes, with recipes and alarms an operator can understand.",b:["Batch sequence as a state machine; PI temperature control with anti-windup","3 editable recipes with validation; 10 latched alarms with acknowledge","Interlocks: no dry running, no overfill, over-temperature cut-off","Plant simulation with fault injection: jam a valve, trip the mixer, hit E-stop"]},
+  dg:{n:[["hmi",20,40,120,"HMI","5 screens"],["sim",20,180,120,"PLANT SIM","fault injection"],["plc",195,108,135,"CODESYS PLC","IEC 61131-3 ST",1],["vlv",380,30,140,"VALVES · PUMPS","motor/valve FBs"],["heat",380,108,140,"HEATER","PI + anti-windup",1],["conv",380,186,140,"MIXER · CONVEYOR","fill · count"]],e:[["hmi","plc",""],["sim","plc",""],["plc","vlv",""],["plc","heat",""],["plc","conv",""]]}},
+ {id:"iml",cat:"automation",title:"IML & Leak Tester Monitoring",kind:"PLCnext",desc:"A PLCnext Engineer program and HMI that monitors an in-mould labelling (IML) injection moulding line and its leak tester.",
+  tags:["Phoenix Contact PLCnext","PLCnext Engineer","HMI","Monitoring"],out:"Line + tester in one HMI",
+  det:{p:"Operators needed one place to see the moulding line and the leak-test results.",b:["PLCnext Engineer program for line and leak-tester monitoring","HMI screens for status, results and alarms"]},
+  dg:{n:[["iml",20,40,140,"IML MOULDING","injection line"],["lt",20,176,140,"LEAK TESTER","pass / fail"],["plc",230,108,150,"PLCNEXT","PLCnext Engineer",1],["hmi",450,108,150,"OPERATOR HMI","status · alarms",1]],e:[["iml","plc",""],["lt","plc",""],["plc","hmi",""]]}},
+ {id:"solar",cat:"energy",title:"Grid-Connected Solar PV Designs",kind:"SLD packages",desc:"Permit-ready design packages, including a 121.22 kWp commercial system in Australia and a 44.08 kWp residential system in the USA.",
+  tags:["Single line diagrams","String sizing","Cable derating","AS/NZS 5033","AS/NZS 4777.1","AutoCAD"],out:"121 kWp + 44 kWp",
+  det:{p:"Installers need designs a network operator will approve, sized for real site conditions.",b:["Commercial: 209 × 580 W modules with a Solis 100 kW inverter","SLDs ready for DNSP and permit approval","String sizing against site temperatures; cable sizing with derating","Isolators, protection and surge protection sizing; calculations, equipment schedule and signage","Designed to AS/NZS 5033, 4777.1 and 3000"]},
+  dg:{n:[["pv",20,60,120,"PV ARRAY","209 × 580 W",1],["dc",185,60,120,"DC ISOLATOR","+ SPD"],["inv",350,60,125,"INVERTER","Solis 100 kW",1],["ac",350,190,125,"AC ISOLATOR","protection"],["msb",515,190,110,"SWITCHBOARD","→ grid"]],e:[["pv","dc","strings"],["dc","inv",""],["inv","ac",""],["ac","msb",""]]}},
+ {id:"locator",cat:"firmware",title:"BLE Channel Sounding Locator",kind:"nRF54L15",desc:"Zephyr firmware using Bluetooth 6 Channel Sounding for true distance ranging between a child tag and parent unit, with an out-of-range alarm and phone telemetry.",
+  tags:["nRF54L15","Zephyr","Channel Sounding","GATT","C"],out:"~40 m true ranging",
+  det:{p:"RSSI trackers only give near/far. The goal was real distance and an instant alarm, without phone, cloud or GPS.",b:["Multiple distance estimators; tuned external antenna","Flash-persisted alarm threshold (10–100 m)","RSSI fallback via a vendor-specific controller command","LIS3MDL heading with hard-iron calibration"]},
+  dg:{n:[["tag",20,108,120,"CHILD TAG","nRF54L15"],["par",215,108,140,"PARENT UNIT","nRF54L15 · Zephyr",1],["mag",215,205,140,"LIS3MDL","heading"],["alm",440,40,120,"ALARM","10–100 m"],["ph",440,176,120,"PHONE","custom GATT"]],e:[["tag","par","CS ranging"],["mag","par",""],["par","alm",""],["par","ph",""]]}},
+ {id:"co2",cat:"firmware",title:"Ultra-Low-Power BLE CO₂ Sensor",kind:"PHY6252",desc:"Coin-cell CO₂ sensor firmware with a dual-mode state machine, flash-backed history and a binary GATT sync protocol, under a 75 µA average budget.",
+  tags:["PHY6252","OSAL","BLE / GATT","SHT40","STCC4","Low-power C"],out:"< 75 µA average",
+  det:{p:"It had to run for months on one CR2450, starting from an SDK example with blocking calls.",b:["5-minute background sampling, 5-second live streaming when connected","Non-blocking sensor pipeline; circular buffer with flash persistence","Found a BOM error (wrong SHT40 I²C address variant)"]},
+  dg:{n:[["sen",20,108,125,"SHT40 · STCC4","T · RH · CO₂"],["mcu",195,108,125,"PHY6252","dual-mode FSM",1],["buf",370,40,125,"FLASH RING","history"],["gatt",370,176,125,"BLE GATT","binary sync"],["app",530,176,95,"FLUTTER","app"]],e:[["sen","mcu",""],["mcu","buf",""],["mcu","gatt",""],["gatt","app",""]]}},
+ {id:"vesc",cat:"firmware",title:"VESC BLE-UART Bridge on CC2540",kind:"Open source",desc:"A port of the VESC wireless bridge to the low-cost TI CC2540 (8 KB RAM), working with VESC Tool on iOS, Android and desktop.",
+  tags:["TI CC2540","BLE-CC254x SDK","8051","NUS / UART","Embedded C"],out:"50–80% cheaper module",
+  det:{p:"VESC Tool's wireless link only existed for ESP32 and nRF52.",b:["Nordic UART Service with proper CCCD handling","Interrupt-driven UART at 115200 baud, event-based OSAL design","Under 20 ms telemetry latency; 12-point test suite"]},
+  dg:{n:[["v",20,108,120,"VESC","motor controller"],["br",215,108,145,"CC2540 BRIDGE","NUS · 8 KB RAM",1],["m",440,40,150,"VESC TOOL","iOS · Android"],["d",440,176,150,"VESC TOOL","desktop"]],e:[["v","br","UART"],["br","m","BLE"],["br","d",""]]}},
+ {id:"access",cat:"firmware",title:"ESP32 Access Control PCB",kind:"4-layer PCB",desc:"A 4-layer ESP32 access-control board designed in EasyEDA, with battery power, relays, a QR scanner, a TFT display and a real-time clock.",
+  tags:["ESP32","EasyEDA","4-layer PCB","QR scanner","TFT","RTC"],out:"4-layer board",
+  det:{p:"An access-control product needed one board that reads QR codes, shows status, keeps time and switches the lock, on battery backup.",b:["ESP32 controller with relay outputs for locks","QR scanner and TFT display interfaces","RTC and battery power"]},
+  dg:{n:[["qr",20,40,120,"QR SCANNER","UART"],["rtc",20,176,120,"RTC + BATTERY","timekeeping"],["esp",210,108,130,"ESP32","4-layer PCB",1],["tft",420,40,130,"TFT DISPLAY","status"],["rly",420,176,130,"RELAYS","door lock"]],e:[["qr","esp",""],["rtc","esp",""],["esp","tft",""],["esp","rly",""]]}},
+ {id:"arm",cat:"automation",title:"ESP32-S3 AI Robotic Arm",kind:"Vision robotics",desc:"An ESP32-S3 streams the camera and drives six joints. A Windows AI server detects objects, maps them to arm coordinates and sends motion commands over Wi-Fi.",
+  tags:["ESP32-S3","Object detection","6+ DOF servos","Wi-Fi"],out:"Vision-guided pick & place",
+  det:{p:"Pre-taught arms can't adapt when an object moves, and vision plus motion is too heavy for one microcontroller.",b:["Coordinated multi-servo motion and gripper","Light on-device inference; heavy detection on the PC","Closed loop: detect → reach → grasp → place"]},
+  dg:{n:[["cam",20,40,120,"ESP32-S3 CAM","stream"],["srv",190,108,135,"AI SERVER","detect · map",1],["ctl",370,108,120,"ESP32-S3","motion control",1],["sv",530,40,95,"6 SERVOS",""],["gr",530,176,95,"GRIPPER",""]],e:[["cam","srv","Wi-Fi"],["srv","ctl","cmds"],["ctl","sv",""],["ctl","gr",""]]}}
+];
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,"0");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const anim=el=>{el.classList.remove("swap");void el.offsetWidth;el.classList.add("swap")};
+
+/* ===================== INTRO ===================== */
+const intro=$("#intro");
+function endIntro(){if(intro.classList.contains("gone"))return;intro.classList.add("gone");setTimeout(()=>intro.remove(),700)}
+$("#skipIntro").onclick=endIntro;
+const store={get(k){try{return window.sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{window.sessionStorage.setItem(k,v)}catch(e){}}};
+if(reduce||store.get("snIntro")){intro.remove()}else{setTimeout(endIntro,2600);store.set("snIntro","1")}
+
+/* ===================== DECK ===================== */
+const slides=$$(".slide");let cur=-1;
+function go(i,fromHash){
+  i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
+  slides.forEach((s,j)=>{s.classList.toggle("active",j===i);s.classList.toggle("prev",j<i)});
+  cur=i;const s=slides[i];s.scrollTop=0;
+  $("#cNum").textContent=pad(i+1);$("#cName").textContent=s.dataset.name.toUpperCase();
+  $("#prevBtn").disabled=i===0;$("#nextBtn").disabled=i===slides.length-1;
+  $$("#menuGrid button").forEach((b,j)=>b.setAttribute("aria-current",String(j===i)));
+  if(!fromHash){try{history.replaceState(null,"","#"+s.id)}catch(e){}}
+  document.title=(i?s.dataset.name+" — ":"")+"Shahid Nawaz Khan";
+}
+const byId=id=>slides.findIndex(s=>s.id===id);
+$("#cTot").textContent=pad(slides.length);
+$("#prevBtn").onclick=()=>go(cur-1);$("#nextBtn").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){if(document.getElementById("intro"))endIntro();if($("#menu").classList.contains("open"))closeMenu();return}
+  if(e.target.closest("input,textarea,select,[data-keys]")||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}
+});
+let tx=null,ty=null;
+$("#deck").addEventListener("touchstart",e=>{if(e.target.closest("#scratch,.screen,.carts"))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("#deck").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1));tx=null},{passive:true});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){if(g.dataset.tool)selTool(+g.dataset.tool);go(byId(g.dataset.go))}});
+window.addEventListener("hashchange",()=>{const i=byId(location.hash.slice(1));if(i>=0)go(i,true)});
+
+/* menu */
+slides.forEach((s,i)=>{const b=document.createElement("button");b.innerHTML=`<small>${pad(i+1)} / ${pad(slides.length)}</small><span><strong>${s.dataset.name}</strong><br><span>${s.dataset.desc}</span></span>`;b.onclick=()=>{closeMenu();go(i)};$("#menuGrid").appendChild(b)});
+function openMenu(){$("#menu").classList.add("open");$("#menuBtn").setAttribute("aria-expanded","true");$("#menuClose").focus()}
+function closeMenu(){$("#menu").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");$("#menuBtn").focus()}
+$("#menuBtn").onclick=openMenu;$("#menuClose").onclick=closeMenu;
+
+/* ===================== SCRATCH ===================== */
+(function(){
+  const box=$("#scratch"),cv=$("#scratchCv"),ctx=cv.getContext("2d");let done=false,down=false,moves=0;const THRESH=.6;
+  function paint(){
+    const r=box.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;
+    cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);const w=r.width,h=r.height;
+    ctx.globalCompositeOperation="source-over";ctx.fillStyle="#2A2E2D";ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle="rgba(255,255,255,.06)";ctx.lineWidth=1;for(let x=0;x<w;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+    ctx.fillStyle="#DADCD9";ctx.fillRect(24,26,112,26);ctx.fillStyle="#1F2022";ctx.font="700 12px 'IBM Plex Mono',monospace";ctx.fillText("MYSTERY / 01",33,44);
+    ctx.fillStyle="#EDEDEA";ctx.textAlign="center";ctx.font=`italic 900 ${Math.round(w*.3)}px 'Inter Tight',Arial,sans-serif`;ctx.fillText("?",w/2,h*.56);
+    ctx.font="700 13px 'IBM Plex Mono',monospace";ctx.fillText("SCRATCH TO REVEAL",w/2,h*.66);ctx.fillStyle="#8D918F";ctx.font="700 10px 'IBM Plex Mono',monospace";ctx.fillText("SHAHID / ABOUT ME",w/2,h*.66+20);
+    ctx.fillStyle="#EDEDEA";ctx.fillRect(34,h-50,w-68,4);ctx.textAlign="start";
+  }
+  function pct(){const d=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=64){t++;if(d[i]===0)c++}return c/t}
+  function upd(p){const v=Math.min(100,Math.round(p*100));$("#scPct").textContent=`SCRATCH ${v}% / 60%`;$("#revealPct").textContent=`${v}% REVEALED`}
+  function reveal(){done=true;box.classList.add("done");upd(1)}
+  function scr(e){if(done)return;const r=cv.getBoundingClientRect();ctx.globalCompositeOperation="destination-out";ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,26,0,Math.PI*2);ctx.fill();if(++moves%8===0){const p=pct();upd(p);if(p>THRESH)reveal()}}
+  cv.addEventListener("pointerdown",e=>{down=true;cv.setPointerCapture(e.pointerId);scr(e)});
+  cv.addEventListener("pointermove",e=>{if(down)scr(e)});
+  cv.addEventListener("pointerup",()=>{down=false;if(!done){const p=pct();upd(p);if(p>THRESH)reveal()}});
+  $("#revealBtn").onclick=reveal;
+  window.addEventListener("resize",()=>{if(!done)paint()});
+  const ro=new MutationObserver(()=>{if($("#about").classList.contains("active")&&!done)paint()});ro.observe($("#about"),{attributes:true,attributeFilter:["class"]});
+  try{document.fonts&&document.fonts.ready.then(()=>{if(!done)paint()})}catch(e){}paint();
+})();
+
+/* ===================== TOOLKIT ===================== */
+let tool=0;
+TOOLS.forEach((t,i)=>{
+  const b=document.createElement("button");b.className="tchip";b.draggable=true;b.dataset.i=i;b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<i>${pad(i+1)}</i>${esc(t[0])}`;b.onclick=()=>selTool(i);
+  b.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",i);b.classList.add("dragging")});
+  b.addEventListener("dragend",()=>b.classList.remove("dragging"));
+  $("#chips").appendChild(b);
+});
+const drop=$("#drop");
+drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over")});
+drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
+drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");const i=+e.dataTransfer.getData("text/plain");if(!isNaN(i))selTool(i)});
+function selTool(i){
+  tool=i;const[n,ic,d,pr]=TOOLS[i];
+  $$(".tchip").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.i===i)));
+  $("#eqNo").textContent=`EQUIPPED / ${pad(i+1)}`;
+  const proj=pr.map(id=>PROJECTS.find(p=>p.id===id)).filter(Boolean).map(p=>`<a href="#work" data-proj="${p.id}" style="color:inherit">${esc(p.title)}</a>`).join(" · ");
+  drop.innerHTML=`<div><small>TOOL SELECTED</small><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="proof">USED IN → ${proj}</div></div>${pix(ic)}`;anim(drop);
+}
+selTool(0);
+
+/* ===================== BOOK ===================== */
+let chap=0;
+CHAPTERS.forEach((c,i)=>{const b=document.createElement("button");b.textContent=pad(i+1);b.setAttribute("aria-label",`Chapter ${i+1}: ${c[0]}`);b.setAttribute("aria-pressed","false");b.onclick=()=>selChap(i);$("#chaps").appendChild(b)});
+function selChap(i,first){
+  chap=i;const[t,ic,p,o]=CHAPTERS[i];
+  $$("#chaps button").forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+  $("#chapLbl").textContent=`CHAPTER ${pad(i+1)} / ${pad(CHAPTERS.length)}`;$("#procLbl").textContent=`PROCESS / ${pad(i+1)}`;$("#frameLbl").textContent=`FRAME / ${pad(i+1)}`;
+  const pg=$("#bookPage");
+  const fill=()=>{pg.innerHTML=`<div><small>CHAPTER ${pad(i+1)} / THE METHOD</small><h3>${esc(t)}</h3><p>${esc(p)}</p></div><div><div class="out">OUTPUT → ${esc(o)}</div><small style="display:block;text-align:right;margin-top:10px">${pad(i+1)} / ${pad(CHAPTERS.length)}</small></div>`;pix(ic,$("#bookPix"))};
+  if(first||reduce){fill()}else{pg.classList.remove("flip");void pg.offsetWidth;pg.classList.add("flip");setTimeout(fill,300)}
+  $("#bPrev").disabled=i===0;$("#bNext").disabled=i===CHAPTERS.length-1;
+}
+$("#bPrev").onclick=()=>selChap(Math.max(0,chap-1));$("#bNext").onclick=()=>selChap(Math.min(CHAPTERS.length-1,chap+1));
+selChap(0,true);
+
+/* ===================== PROJECTS ===================== */
+const H=44;
+function diagram(d){
+  const N={};d.n.forEach(([id,x,y,w,l,s,hot])=>N[id]={x,y,w,l,s,hot});let E="",L="";
+  d.e.forEach(([a,b,lab])=>{
+    const A=N[a],B=N[b];let p,lx,ly,anc="start";
+    if(B.x>=A.x+A.w-2){const x1=A.x+A.w,y1=A.y+H/2,x2=B.x,y2=B.y+H/2,mx=Math.round((x1+x2)/2);p=`M${x1} ${y1}H${mx}V${y2}H${x2}`;if(y1===y2){lx=mx;ly=y1-9;anc="middle"}else{lx=mx+6;ly=(y1+y2)/2+4}}
+    else if(B.y>A.y){const x1=A.x+A.w/2,x2=B.x+B.w/2,y1=A.y+H,y2=B.y,my=Math.round((y1+y2)/2);p=`M${x1} ${y1}V${my}H${x2}V${y2}`;lx=x2+6;ly=my}
+    else{const x1=A.x+A.w/2,x2=B.x+B.w/2,y1=A.y,y2=B.y+H,my=Math.round((y1+y2)/2);p=`M${x1} ${y1}V${my}H${x2}V${y2}`;lx=x2+6;ly=my}
+    E+=`<path class="dg-edge" d="${p}"/>`;if(lab)L+=`<text class="dg-lbl" x="${lx}" y="${ly}" text-anchor="${anc}">${esc(lab)}</text>`;
+  });
+  const nodes=Object.values(N).map(n=>`<g class="dg-node${n.hot?" hot":""}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${H}"/><text class="l" x="${n.x+10}" y="${n.y+19}">${esc(n.l)}</text>${n.s?`<text class="s" x="${n.x+10}" y="${n.y+34}">${esc(n.s)}</text>`:""}</g>`).join("");
+  return `<svg viewBox="0 0 640 256" role="img" aria-label="System block diagram">${E}${nodes}${L}</svg>`;
+}
+let filt="all",sel="pi";
+const vis=()=>PROJECTS.filter(p=>filt==="all"||p.cat===filt);
+[["all","All"],...Object.entries(CATS)].forEach(([k,v])=>{const n=k==="all"?PROJECTS.length:PROJECTS.filter(p=>p.cat===k).length;const b=document.createElement("button");b.dataset.k=k;b.textContent=`${v} ${n}`;b.setAttribute("aria-pressed",String(k===filt));b.onclick=()=>setFilt(k);$("#pfilt").appendChild(b)});
+function setFilt(k){filt=k;$$("#pfilt button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));renderCarts();if(!vis().find(p=>p.id===sel))selProj(vis()[0].id)}
+function renderCarts(){
+  const c=$("#carts");c.innerHTML="";
+  vis().forEach(p=>{const i=PROJECTS.indexOf(p);const b=document.createElement("button");b.className="cart";b.dataset.id=p.id;b.setAttribute("aria-pressed",String(p.id===sel));
+    b.innerHTML=`<span class="rib"></span><span><small>SHAHID / ${pad(i+1)}</small><strong>${esc(p.title)}</strong><span class="st">${p.id===sel?"● LOADED":"▶ LOAD PROJECT"}</span></span>`;
+    b.onclick=()=>selProj(p.id,true);c.appendChild(b)});
+}
+function selProj(id,scroll){
+  sel=id;const p=PROJECTS.find(x=>x.id===id),i=PROJECTS.indexOf(p);
+  $$(".cart").forEach(b=>{const on=b.dataset.id===id;b.setAttribute("aria-pressed",String(on));b.querySelector(".st").textContent=on?"● LOADED":"▶ LOAD PROJECT"});
+  const P=$("#player");
+  P.innerHTML=`<div class="pl-bar"><span>● ● ●</span><strong>PROJECT PLAYER / ${pad(i+1)}</strong><span>■</span></div>
+   <div class="screen">${diagram(p.dg)}<span class="cap">FIG. ${pad(i+1)}</span></div>
+   <div class="pl-body swap"><small>${esc(CATS[p.cat])} · ${esc(p.kind)} / ${pad(i+1)}</small><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+   <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+   <div class="pl-act"><button class="btn" id="detBtn" aria-expanded="false" style="padding:12px 16px">View details <span aria-hidden="true">↓</span></button><span class="out">RESULT → ${esc(p.out)}</span></div>
+   <div class="details" id="det"><h4>THE PROBLEM</h4><p style="font-size:13.5px;color:var(--ink-2);margin-top:4px">${esc(p.det.p)}</p><h4>WHAT I BUILT</h4><ul>${p.det.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
+  $("#detBtn").onclick=e=>{const d=$("#det");const o=d.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",String(o))};
+  if(scroll&&innerWidth<=1080)P.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
+renderCarts();selProj(sel);
+document.addEventListener("click",e=>{const a=e.target.closest("[data-proj]");if(a){e.preventDefault();if(filt!=="all")setFilt("all");selProj(a.dataset.proj);go(byId("work"))}});
+
+/* ===================== CONTACT ===================== */
+$("#copyMail").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("engrr.shahidkhan@gmail.com");b.textContent="COPIED ✓"}catch(err){b.textContent="SELECT & COPY"}setTimeout(()=>b.textContent="COPY",1800)};
+$("#rfq").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const url=`mailto:engrr.shahidkhan@gmail.com?subject=${encodeURIComponent(`[${f.get("type")}] Project enquiry from ${f.get("name")}`)}&body=${encodeURIComponent(`${f.get("msg")}\n\n— ${f.get("name")}`)}`;try{location.href=url}catch(err){}$("#rfq .note").textContent="If your email app did not open, write to engrr.shahidkhan@gmail.com."};
+
+
+/* ===================== CUSTOM CURSOR + CUBE TRAIL ===================== */
+(function(){
+  const fine=matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if(!fine)return;
+  document.documentElement.classList.add("cc");
+  const S=2.8; // size of one cursor pixel
+  const ARROW=["B...........","BB..........","BWB.........","BWWB........","BWWWB.......","BWWWWB......","BWWWWWB.....","BWWWWWWB....","BWWWWWWWB...","BWWWWWWWWB..","BWWWWWWWWWB.","BWWWWWWBBBBB","BWWWBWWB....","BWWBBWWB....","BWB..BWWB...","BB...BWWB...","B.....BWWB..","......BWWB..",".......BB..."];
+  const HAND=["......BB........",".....BWWB.......",".....BWWB.......",".....BWWB.......",".....BWWBBB.....",".....BWWBWWBBB..",".....BWWBWWBWWBB",".BBB.BWWBWWBWWWB","BWWWBBWWWWWWWWWB","BWWWWBWWWWWWWWWB",".BWWWBWWWWWWWWWB","..BWWWWWWWWWWWWB","..BWWWWWWWWWWWB.","...BWWWWWWWWWWB.","...BWWWWWWWWWB..","....BWWWWWWWWB..","....BWWWWWWWWB..","....BBBBBBBBBB.."];
+  // dark fill, light outline, grey offset shadow — matches the site's offset-shadow style
+  function draw(svg,map){
+    const w=map[0].length,h=map.length,off=2;let sh="",bd="";
+    map.forEach((row,y)=>[...row].forEach((c,x)=>{
+      if(c===".")return;
+      sh+=`<rect x="${x+off}" y="${y+off}" width="1" height="1"/>`;
+      bd+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c==="B"?"#F7F7F2":"#1F2022"}"/>`;
+    }));
+    svg.setAttribute("viewBox",`0 0 ${w+off} ${h+off}`);svg.setAttribute("width",(w+off)*S);svg.setAttribute("height",(h+off)*S);
+    svg.setAttribute("shape-rendering","crispEdges");
+    svg.innerHTML=`<g fill="#8A8E8B" opacity=".75">${sh}</g>${bd}`;
+  }
+  draw(document.getElementById("curArrow"),ARROW);
+  draw(document.getElementById("curHand"),HAND);
+  const hand=document.getElementById("curHand");hand.style.left=(-6*S)+"px"; // hotspot = fingertip
+  const cur=document.getElementById("cur");
+  const LINK="a,button,[role=button],label,summary,.tchip,.cart,.hcard,#scratchCv,[draggable=true]";
+  let mx=-100,my=-100;
+  addEventListener("pointermove",e=>{
+    if(e.pointerType!=="mouse")return;
+    mx=e.clientX;my=e.clientY;cur.style.transform=`translate3d(${mx}px,${my}px,0)`;cur.classList.add("on");
+    const t=e.target;
+    cur.classList.toggle("text",!!(t.closest&&t.closest("input,textarea,select")));
+    cur.classList.toggle("link",!!(t.closest&&t.closest(LINK)));
+    spawn(e);
+  },{passive:true});
+  addEventListener("pointerdown",()=>cur.classList.add("down"));
+  addEventListener("pointerup",()=>cur.classList.remove("down"));
+  document.addEventListener("mouseleave",()=>cur.classList.remove("on"));
+  addEventListener("blur",()=>cur.classList.remove("on"));
+
+  /* cube trail */
+  const cv=document.getElementById("trail"),ctx=cv.getContext("2d");
+  if(reduce){cv.remove();return}
+  let W=0,H=0,dpr=1;
+  function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener("resize",size);
+  const cubes=[];let lx=null,ly=null,running=false;
+  function spawn(e){
+    if(lx===null){lx=e.clientX;ly=e.clientY;return}
+    const dx=e.clientX-lx,dy=e.clientY-ly,d=Math.hypot(dx,dy);
+    if(d<12)return;
+    const n=Math.min(3,Math.floor(d/12));
+    for(let i=0;i<n;i++){
+      const k=(i+1)/n;
+      cubes.push({x:lx+dx*k,y:ly+dy*k,vx:-dx/d*(.4+Math.random()*.8)+(Math.random()-.5)*.8,vy:-dy/d*(.4+Math.random()*.8)+(Math.random()-.5)*.8+.25,
+        s:4+Math.random()*6,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.18,life:0,max:520+Math.random()*380,dark:Math.random()<.55});
+    }
+    if(cubes.length>70)cubes.splice(0,cubes.length-70);
+    lx=e.clientX;ly=e.clientY;
+    if(!running){running=true;last=performance.now();requestAnimationFrame(tick)}
+  }
+  let last=0;
+  function cube(c,a){
+    const s=c.s*(1-.45*a),h=s/2,dep=Math.max(1.5,s*.35);
+    ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.r);ctx.globalAlpha=1-a;
+    // side faces (depth) then front face: a tiny 3D cube
+    ctx.fillStyle=c.dark?"#0F1110":"#6E7270";
+    ctx.beginPath();ctx.moveTo(-h,-h);ctx.lineTo(-h+dep,-h-dep);ctx.lineTo(h+dep,-h-dep);ctx.lineTo(h+dep,h-dep);ctx.lineTo(h,h);ctx.lineTo(h,-h);ctx.closePath();ctx.fill();
+    ctx.fillStyle=c.dark?"#1F2022":"#B5B8B5";ctx.fillRect(-h,-h,s,s);
+    ctx.restore();
+  }
+  function tick(t){
+    const dt=Math.min(40,t-last);last=t;
+    ctx.clearRect(0,0,W,H);
+    for(let i=cubes.length-1;i>=0;i--){
+      const c=cubes[i];c.life+=dt;const a=c.life/c.max;
+      if(a>=1){cubes.splice(i,1);continue}
+      c.x+=c.vx*dt*.06;c.y+=c.vy*dt*.06;c.vy+=.004*dt;c.r+=c.vr*dt*.06;c.vx*=.985;
+      cube(c,a);
+    }
+    if(cubes.length){requestAnimationFrame(tick)}else{running=false;ctx.clearRect(0,0,W,H)}
+  }
+})();
+/* start */
+let h0="";try{h0=location.hash.slice(1)}catch(e){}
+const start=byId(h0);go(start>=0?start:0,true);
+</script>
 </body>
 </html>
