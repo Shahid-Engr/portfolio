@@ -7,6 +7,14 @@
 <meta name="description" content="Shahid Nawaz Khan builds connected products end to end: Raspberry Pi and firmware, secure MQTT and backends, AWS and DevOps, Android apps, PLC/SCADA and solar PV design.">
 <meta property="og:title" content="Shahid Nawaz Khan — IoT, Embedded, Cloud & Automation Engineer">
 <meta property="og:description" content="From the device in the field to the cloud and the app in your pocket.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahid-engr.github.io/portfolio/">
+<meta property="og:image" content="https://shahid-engr.github.io/portfolio/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Shahid Nawaz Khan — IoT, Embedded and Cloud Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shahid-engr.github.io/portfolio/og-image.png">
 <meta name="theme-color" content="#ECECEA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -587,20 +595,20 @@ function pix(name,svg){const rows=PIX[name].split(" ");let r="";rows.forEach((ro
 
 const TOOLS=[
  ["Raspberry Pi","chip","Headless provisioning, edge gateways and fleet tools on embedded Linux, running as systemd services.",["pi","helios"]],
- ["ESP32 / ESP-IDF","wave","Wi-Fi and BLE sensor nodes, LTE gateways and dual-partition OTA with rollback.",["helios","arm","access"]],
+ ["ESP32 / ESP-IDF","wave","Wi-Fi and BLE sensor nodes, LTE gateways and dual-partition OTA with rollback.",["helios","access"]],
  ["Nordic / Zephyr","wave","BLE firmware on nRF chips, including Bluetooth 6 Channel Sounding for true distance ranging.",["locator"]],
  ["STM32 · PIC · TI","chip","Bare-metal and RTOS firmware, ultra-low-power designs and custom BLE GATT services.",["co2","vesc"]],
  ["Python & Bash","code","Device services, automation scripts and the glue that keeps fleets and servers running.",["pi","helios"]],
  ["Go","code","Small, dependency-free network daemons, such as multi-interface failover with health checks.",["pi"]],
- ["Node.js & REST","server","Backend APIs and webhooks, with Stripe and SendGrid integrations.",["helios"]],
- ["PostgreSQL / Supabase","db","Data models, user login and role-based permissions for the platform side.",["helios"]],
+ ["Node.js & REST","server","Backend APIs and webhooks, with Stripe and SendGrid integrations.",["booking","helios"]],
+ ["PostgreSQL / Supabase","db","Data models, user login and role-based permissions for the platform side.",["booking"]],
  ["MQTT / Mosquitto","wave","mTLS messaging between devices and backend, with per-node access rules.",["helios"]],
  ["Docker","server","Packaging gateway and backend services so they deploy in one step.",["helios"]],
  ["AWS","cloud","VPC, load balancers, Auto Scaling, private encrypted RDS, KMS-encrypted S3, Lambda and Systems Manager.",["awsha","awsad"]],
  ["CloudFormation","cloud","Infrastructure as code: whole environments, from network to servers, from a single template.",["awsha","awsad"]],
  ["Security & IAM","lock","Least-privilege IAM, Secrets Manager, Session Manager instead of open SSH/RDP, IMDSv2, PKI and mTLS.",["awsad","pi","helios"]],
  ["Kotlin / Compose","phone","Android apps that set up and manage hardware over encrypted BLE.",["pi"]],
- ["React / Electron","code","Touch HMIs and dashboards driven live by device and PLC state.",["pizzomat"]],
+ ["React / Electron","code","Web apps, touch HMIs and dashboards driven live by device and PLC state.",["booking","pizzomat"]],
  ["PLC / SCADA","gear","Siemens, Delta, CODESYS, PLCnext, Omron, Mitsubishi and Rockwell, with WinCC and custom HMIs.",["batch","iml","pizzomat"]],
  ["Solar PV design","bolt","Permit-ready single line diagrams with string, cable and protection sizing to AS/NZS standards.",["solar"]],
  ["PCB design","chip","KiCad and EasyEDA, from sensor boards to 4-layer controller boards.",["access"]]
@@ -616,7 +624,7 @@ const CHAPTERS=[
  ["Hand over","book","Clean source, setup and flashing guides, infrastructure as code and flow diagrams.","Docs anyone can continue from"]
 ];
 
-const CATS={iot:"IoT & Linux",cloud:"Cloud & DevOps",firmware:"Firmware & PCB",automation:"Automation",energy:"Energy"};
+const CATS={iot:"IoT & Linux",web:"Web & Apps",cloud:"Cloud & DevOps",firmware:"Firmware & PCB",automation:"Automation",energy:"Energy"};
 
 const PROJECTS=[
  {id:"pi",cat:"iot",title:"Headless Raspberry Pi Provisioning",kind:"IoT fleet",desc:"An Android app sets up Wi-Fi over encrypted BLE, and a Go daemon runs Ethernet > Wi-Fi > LTE failover with cellular control and fleet tools.",
@@ -667,10 +675,10 @@ const PROJECTS=[
   tags:["ESP32","EasyEDA","4-layer PCB","QR scanner","TFT","RTC"],out:"4-layer board",
   det:{p:"An access-control product needed one board that reads QR codes, shows status, keeps time and switches the lock, on battery backup.",b:["ESP32 controller with relay outputs for locks","QR scanner and TFT display interfaces","RTC and battery power"]},
   dg:{n:[["qr",20,40,120,"QR SCANNER","UART"],["rtc",20,176,120,"RTC + BATTERY","timekeeping"],["esp",210,108,130,"ESP32","4-layer PCB",1],["tft",420,40,130,"TFT DISPLAY","status"],["rly",420,176,130,"RELAYS","door lock"]],e:[["qr","esp",""],["rtc","esp",""],["esp","tft",""],["esp","rly",""]]}},
- {id:"arm",cat:"automation",title:"ESP32-S3 AI Robotic Arm",kind:"Vision robotics",desc:"An ESP32-S3 streams the camera and drives six joints. A Windows AI server detects objects, maps them to arm coordinates and sends motion commands over Wi-Fi.",
-  tags:["ESP32-S3","Object detection","6+ DOF servos","Wi-Fi"],out:"Vision-guided pick & place",
-  det:{p:"Pre-taught arms can't adapt when an object moves, and vision plus motion is too heavy for one microcontroller.",b:["Coordinated multi-servo motion and gripper","Light on-device inference; heavy detection on the PC","Closed loop: detect → reach → grasp → place"]},
-  dg:{n:[["cam",20,40,120,"ESP32-S3 CAM","stream"],["srv",190,108,135,"AI SERVER","detect · map",1],["ctl",370,108,120,"ESP32-S3","motion control",1],["sv",530,40,95,"6 SERVOS",""],["gr",530,176,95,"GRIPPER",""]],e:[["cam","srv","Wi-Fi"],["srv","ctl","cmds"],["ctl","sv",""],["ctl","gr",""]]}}
+ {id:"booking",cat:"web",title:"React + Supabase + Stripe Booking App",kind:"Full-stack web",desc:"A ski and snowboard rental booking site: customers pick gear and dates and pay with Stripe Checkout. Built with React, Supabase and a Node.js API running on AWS EC2.",
+  tags:["React","Node.js","Supabase","PostgreSQL","Stripe Checkout","AWS EC2"],out:"Online booking + payments",
+  det:{p:"A rental shop needed customers to book equipment online and pay up front, instead of by phone or in store.",b:["React front end for browsing gear, choosing dates and booking","Stripe Checkout for card payments","Supabase (PostgreSQL) for bookings and customer data","Node.js API deployed on AWS EC2"]},
+  dg:{n:[["usr",20,108,110,"CUSTOMER","browser"],["web",170,108,125,"REACT APP","booking UI",1],["api",340,40,135,"NODE.JS API","AWS EC2",1],["str",340,176,135,"STRIPE","Checkout"],["db",515,40,110,"SUPABASE","PostgreSQL"]],e:[["usr","web",""],["web","api",""],["web","str","pay"],["api","db",""],["str","api",""]]}}
 ];
 
 /* ===================== HELPERS ===================== */
