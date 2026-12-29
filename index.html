@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shahid Nawaz Khan — IoT, Embedded, Cloud &amp; Automation Engineer</title>
-<meta name="description" content="Shahid Nawaz Khan builds connected products end to end: Raspberry Pi and firmware, secure MQTT and backends, AWS and DevOps, Android apps, PLC/SCADA and solar PV design.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahid Nawaz Khan — IoT, Embedded, Cloud &amp; Automation Engineer | Axion Automation</title>
+<meta name="claude:search" content="A slide-based engineering portfolio with a retro graph-paper look, bold italic headings and offset shadows. Visitors move between slides with arrow keys or swipes, scratch a card to reveal a bio, drag tools into a frame, flip a process book and load projects into a player with diagrams, a demo video and app screenshots. Similar to a personal portfolio or studio showcase site.">
+<meta name="description" content="Shahid Nawaz Khan (Axion Automation) builds connected products end to end: Raspberry Pi and firmware, secure MQTT and backends, AWS and DevOps, Android apps, PLC/SCADA and solar PV design.">
 <meta property="og:title" content="Shahid Nawaz Khan — IoT, Embedded, Cloud & Automation Engineer">
 <meta property="og:description" content="From the device in the field to the cloud and the app in your pocket.">
 <meta property="og:type" content="website">
@@ -12,7 +13,7 @@
 <meta property="og:image" content="https://shahid-engr.github.io/portfolio/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Shahid Nawaz Khan — IoT, Embedded and Cloud Engineer">
+<meta property="og:image:alt" content="Shahid Nawaz Khan — IoT, Embedded, Cloud and Automation Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shahid-engr.github.io/portfolio/og-image.png">
 <meta name="theme-color" content="#ECECEA">
@@ -317,6 +318,33 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
 #cur.link.down .hand{transform:scale(.82) translateY(2px)}
 #cur.text{opacity:0}
 #trail{position:fixed;inset:0;z-index:9999;pointer-events:none}
+
+/* ===== player media tabs ===== */
+.pl-tabs{display:flex;border-bottom:3px solid var(--ink);background:#DCDDDA}
+.pl-tabs button{flex:1;padding:10px 8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;border-right:2px solid var(--ink)}
+.pl-tabs button:last-child{border-right:0}
+.pl-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.pl-tabs button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#D23B2E;margin-right:7px;vertical-align:1px}
+.screen video{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain;background:#000}
+.steps{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#141716;border-top:1px solid rgba(236,236,234,.12)}
+.steps span{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#EDEDEA;border:1px solid rgba(236,236,234,.35);padding:4px 8px}
+.steps span b{color:#9FA3A1;margin-right:6px}
+.shots{display:flex;gap:16px;padding:18px 16px 14px;overflow-x:auto;scrollbar-width:thin}
+.shots button{flex:0 0 auto;width:clamp(110px,13vw,150px);text-align:left;color:#EDEDEA}
+.shots img{width:100%;aspect-ratio:540/1116;object-fit:cover;border:2px solid #EDEDEA;box-shadow:5px 5px 0 #000;background:#fff;transition:transform .15s}
+.shots button:hover img{transform:translate(-2px,-2px)}
+.shots small{display:block;margin-top:9px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1.35;color:#C9CCCA}
+.nda{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#2B2F2E;color:#DADCD9;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.03em;line-height:1.5;border-top:1px solid rgba(236,236,234,.12)}
+.nda b{flex:none;background:#D23B2E;color:#fff;padding:2px 6px;font-weight:700;letter-spacing:.1em}
+.cart .vid{display:inline-block;margin-left:6px;padding:1px 5px;background:#D23B2E;color:#fff;font-size:8.5px;letter-spacing:.08em}
+.lb{position:fixed;inset:0;z-index:400;background:rgba(15,17,16,.92);display:none;align-items:center;justify-content:center;gap:18px;padding:24px}
+.lb.open{display:flex}
+.lb figure{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%}
+.lb img{max-height:calc(100vh - 120px);max-width:min(92vw,480px);border:3px solid #EDEDEA;box-shadow:10px 10px 0 #000;background:#fff}
+.lb figcaption{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;color:#EDEDEA;text-align:center}
+.lb .lbb{width:44px;height:44px;display:grid;place-items:center;background:#EDEDEA;color:var(--ink);font-size:15px;box-shadow:4px 4px 0 #000;flex:none}
+.lb .lbx{position:absolute;top:18px;right:18px}
+@media (max-width:700px){.lb{padding:12px;gap:8px}.lb .lbb.nav{position:absolute;bottom:18px}.lb .lbp{left:calc(50% - 56px)}.lb .lbn{right:calc(50% - 56px)}.lb img{max-height:calc(100vh - 150px)}}
 /* ================= RESPONSIVE ================= */
 @media (max-width:1080px){
   .inner,.home .inner,.work .inner{grid-template-columns:minmax(0,1fr);gap:40px;padding:40px 28px 110px 28px}
@@ -338,7 +366,8 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
   .circle{left:6%;width:76%}
   .portrait{left:16%;width:62%}
   .hcard{width:64%}
-  .c1{top:2%}.c2{top:44%}.c3{bottom:0}
+  .c1{top:2%}.c2{top:30%}.c3{left:0;right:auto;bottom:-3%;width:58%}
+  .portrait{left:auto;right:0;width:60%}
   .talk{left:auto;right:0;top:auto;bottom:-56px}
   .talk::after{display:none}
   .carts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -362,10 +391,10 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
 <!-- ============ INTRO ============ -->
 <div class="intro grid-bg" id="intro" role="dialog" aria-label="Introduction">
   <div class="band"></div>
-  <div class="tape-v"><div>SHAHID NAWAZ / EMBED / CONNECT / DEPLOY / AUTOMATE / SHAHID NAWAZ / EMBED / CONNECT / DEPLOY / AUTOMATE / SHAHID NAWAZ / EMBED / CONNECT / DEPLOY / AUTOMATE /</div></div>
+  <div class="tape-v"><div>SHAHID NAWAZ / EMBED / CONNECT / DEPLOY / SHAHID NAWAZ / EMBED / CONNECT / DEPLOY / SHAHID NAWAZ / EMBED / CONNECT / DEPLOY /</div></div>
   <div class="tape-h"></div>
   <div class="ring"><span>DEVICE / CLOUD / CONTROL</span></div>
-  <div class="tag">SHAHID NAWAZ <i>/ FIELD SYSTEM</i></div>
+  <div class="tag">SHAHID NAWAZ KHAN <i>/ AXION AUTOMATION</i></div>
   <div class="center"><div class="logo">SN</div><div class="hi">HI, I AM SHAHID NAWAZ KHAN.</div><div class="sub">EMBED / CONNECT / DEPLOY</div></div>
   <div class="load"><i></i></div>
   <button class="skip" id="skipIntro">Skip intro<span>ESC</span></button>
@@ -380,10 +409,11 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
 <div class="counter" aria-hidden="true"><b id="cNum">01</b>/ <span id="cTot">07</span><span id="cName">HOME</span></div>
 
 <div class="menu" id="menu" role="dialog" aria-label="All slides">
-  <div class="menu-top"><span>SHAHID NAWAZ / ALL SLIDES</span><button id="menuClose">CLOSE ✕</button></div>
+  <div class="menu-top"><span>SHAHID NAWAZ KHAN / ALL SLIDES</span><button id="menuClose">CLOSE ✕</button></div>
   <div class="menu-grid" id="menuGrid"></div>
 </div>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer"><button class="lbb lbx" id="lbX" aria-label="Close">✕</button><button class="lbb nav lbp" id="lbP" aria-label="Previous screenshot">◀</button><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button class="lbb nav lbn" id="lbN" aria-label="Next screenshot">▶</button></div>
 <main class="deck" id="deck">
 
 <!-- ============ 01 HOME ============ -->
@@ -391,7 +421,7 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
   <div class="vtape l" aria-hidden="true"><div>EMBED / CONNECT / DEPLOY / AUTOMATE / EMBED / CONNECT / DEPLOY / AUTOMATE / EMBED / CONNECT / DEPLOY / AUTOMATE / EMBED / CONNECT / DEPLOY / AUTOMATE /</div></div>
   <div class="inner">
     <div>
-      <div class="id-tag"><b>SN / 01</b>IOT · EMBEDDED · CLOUD ENGINEER</div>
+      <div class="id-tag"><b>SN / 01</b>AXION AUTOMATION · IOT · EMBEDDED · CLOUD</div>
       <h1>Shahid<em>Nawaz Khan.</em></h1>
       <p class="lead">I build connected products end to end: firmware and Raspberry Pi software on the device, secure MQTT and backends, AWS infrastructure, the Android app, and the PLC/SCADA control on the plant floor.</p>
       <div style="margin-top:30px"><button class="btn" data-go="work">Explore projects <span aria-hidden="true">↗</span></button></div>
@@ -402,7 +432,7 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
       <div class="portrait">
         <div class="ph"><div><b>SN.</b><span>SHAHID NAWAZ KHAN</span></div></div>
         <!-- Add your photo: upload "photo.png" (cut-out, transparent background works best) or "photo.jpg" next to index.html -->
-        <img src="photo.png" alt="Shahid Nawaz Khan" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='photo.jpg'}else{this.remove()}" onload="this.previousElementSibling.remove()" style="position:relative">
+        <img src="photo.webp" alt="Shahid Nawaz Khan" onerror="this.remove()" onload="this.previousElementSibling.remove()" style="position:relative">
       </div>
       <button class="talk" data-go="contact">LET'S TALK <span aria-hidden="true">↗</span></button>
       <button class="hcard c1" data-go="toolkit" data-tool="0">
@@ -446,7 +476,7 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
       <div class="scratch" id="scratch">
         <div class="under">
           <div class="row"><div class="sticker">✦<strong>SILICON</strong>TO CLOUD</div><div class="sticker b">✳<strong>BUILT</strong>FOR THE FIELD</div></div>
-          <div class="who"><small>SHAHID / ABOUT ME 01</small><strong>The engineer</strong><p>Electrical engineer (MS Renewable Energy) who started in cement-plant PLCs and SCADA, then moved into connected products. Today I own the whole chain: firmware, Raspberry Pi services, secure MQTT, AWS, the Android app and the control system. Based in Islamabad, working remotely worldwide.</p></div>
+          <div class="who"><small>AXION / ABOUT 01</small><strong>The engineer</strong><p>Electrical engineer (MS Renewable Energy) who started in cement-plant PLCs and SCADA, then moved into connected products. Today I own the whole chain: firmware, Raspberry Pi services, secure MQTT, AWS, the Android app and the control system. Based in Islamabad, working remotely worldwide.</p></div>
         </div>
         <canvas id="scratchCv" aria-hidden="true"></canvas>
       </div>
@@ -470,7 +500,7 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
     <div class="frame">
       <div class="frame-bar"><span id="eqNo">EQUIPPED / 01</span><span>+</span></div>
       <div class="frame-in" id="drop" aria-live="polite"></div>
-      <div class="frame-foot">DRAG OR TAP TO SWAP / SHAHID TOOLKIT</div>
+      <div class="frame-foot">DRAG OR TAP TO SWAP / AXION TOOLKIT</div>
     </div>
   </div>
   <div class="marq mono" aria-hidden="true"><div class="tr"><span>[ 01 ] :: [ 18 ] :: FIRMWARE / LINUX / CLOUD / DEVOPS / CONTROL /&nbsp;</span><span>[ 01 ] :: [ 18 ] :: FIRMWARE / LINUX / CLOUD / DEVOPS / CONTROL /&nbsp;</span><span>[ 01 ] :: [ 18 ] :: FIRMWARE / LINUX / CLOUD / DEVOPS / CONTROL /&nbsp;</span><span>[ 01 ] :: [ 18 ] :: FIRMWARE / LINUX / CLOUD / DEVOPS / CONTROL /&nbsp;</span></div></div>
@@ -486,7 +516,7 @@ html.cc input,html.cc textarea,html.cc select{cursor:text!important}
       <p class="lead">The process I follow when I join an existing product: from reading the brief to a tested, documented release.</p>
     </div>
     <div class="book">
-      <div class="book-top"><span>SHAHID / FIELD MANUAL</span><span id="chapLbl">CHAPTER 01 / 07</span></div>
+      <div class="book-top"><span>AXION / FIELD MANUAL</span><span id="chapLbl">CHAPTER 01 / 07</span></div>
       <div class="spread">
         <div class="pg left"><small id="procLbl">PROCESS / 01</small><svg class="pix" id="bookPix" viewBox="0 0 8 8" aria-hidden="true"></svg><small id="frameLbl">FRAME / 01</small></div>
         <article class="pg right" id="bookPage" aria-live="polite"></article>
@@ -595,21 +625,21 @@ function pix(name,svg){const rows=PIX[name].split(" ");let r="";rows.forEach((ro
 
 const TOOLS=[
  ["Raspberry Pi","chip","Headless provisioning, edge gateways and fleet tools on embedded Linux, running as systemd services.",["pi","helios"]],
- ["ESP32 / ESP-IDF","wave","Wi-Fi and BLE sensor nodes, LTE gateways and dual-partition OTA with rollback.",["helios","access"]],
+ ["ESP32 / ESP-IDF","wave","Wi-Fi and BLE sensor nodes, LTE gateways and dual-partition OTA with rollback.",["gw","helios","access"]],
  ["Nordic / Zephyr","wave","BLE firmware on nRF chips, including Bluetooth 6 Channel Sounding for true distance ranging.",["locator"]],
  ["STM32 · PIC · TI","chip","Bare-metal and RTOS firmware, ultra-low-power designs and custom BLE GATT services.",["co2","vesc"]],
  ["Python & Bash","code","Device services, automation scripts and the glue that keeps fleets and servers running.",["pi","helios"]],
  ["Go","code","Small, dependency-free network daemons, such as multi-interface failover with health checks.",["pi"]],
  ["Node.js & REST","server","Backend APIs and webhooks, with Stripe and SendGrid integrations.",["booking","helios"]],
  ["PostgreSQL / Supabase","db","Data models, user login and role-based permissions for the platform side.",["booking"]],
- ["MQTT / Mosquitto","wave","mTLS messaging between devices and backend, with per-node access rules.",["helios"]],
+ ["MQTT / Mosquitto","wave","mTLS messaging between devices and backend, with per-node access rules.",["gw","helios"]],
  ["Docker","server","Packaging gateway and backend services so they deploy in one step.",["helios"]],
  ["AWS","cloud","VPC, load balancers, Auto Scaling, private encrypted RDS, KMS-encrypted S3, Lambda and Systems Manager.",["awsha","awsad"]],
  ["CloudFormation","cloud","Infrastructure as code: whole environments, from network to servers, from a single template.",["awsha","awsad"]],
  ["Security & IAM","lock","Least-privilege IAM, Secrets Manager, Session Manager instead of open SSH/RDP, IMDSv2, PKI and mTLS.",["awsad","pi","helios"]],
  ["Kotlin / Compose","phone","Android apps that set up and manage hardware over encrypted BLE.",["pi"]],
- ["React / Electron","code","Web apps, touch HMIs and dashboards driven live by device and PLC state.",["booking","pizzomat"]],
- ["PLC / SCADA","gear","Siemens, Delta, CODESYS, PLCnext, Omron, Mitsubishi and Rockwell, with WinCC and custom HMIs.",["batch","iml","pizzomat"]],
+ ["React / Electron","code","Web apps, touch HMIs and dashboards driven live by device and PLC state.",["booking"]],
+ ["PLC / SCADA","gear","Siemens, Delta, CODESYS, PLCnext, Omron, Mitsubishi and Rockwell, with WinCC and custom HMIs.",["batch","iml"]],
  ["Solar PV design","bolt","Permit-ready single line diagrams with string, cable and protection sizing to AS/NZS standards.",["solar"]],
  ["PCB design","chip","KiCad and EasyEDA, from sensor boards to 4-layer controller boards.",["access"]]
 ];
@@ -627,11 +657,15 @@ const CHAPTERS=[
 const CATS={iot:"IoT & Linux",web:"Web & Apps",cloud:"Cloud & DevOps",firmware:"Firmware & PCB",automation:"Automation",energy:"Energy"};
 
 const PROJECTS=[
- {id:"pi",cat:"iot",title:"Headless Raspberry Pi Provisioning",kind:"IoT fleet",desc:"An Android app sets up Wi-Fi over encrypted BLE, and a Go daemon runs Ethernet > Wi-Fi > LTE failover with cellular control and fleet tools.",
+ {id:"pi",cat:"iot",title:"Headless Raspberry Pi Provisioning",media:{nda:"Client project under NDA: shown at low resolution with limited screens. Full source code, design files and working materials are not shown.",video:"media/pi-demo.mp4",poster:"media/pi-demo-poster.jpg",steps:["Open app","Connect over BLE","Enter Wi-Fi + PIN","Pi online"],shots:[["media/pi-wifi.webp","Wi-Fi setup over encrypted BLE"],["media/pi-cellular.webp","Failover and LTE options"],["media/pi-status.webp","Live interface status"],["media/pi-ethernet.webp","Ethernet DHCP / static"]]},kind:"IoT fleet",desc:"An Android app sets up Wi-Fi over encrypted BLE, and a Go daemon runs Ethernet > Wi-Fi > LTE failover with cellular control and fleet tools.",
   tags:["Raspberry Pi","Go","Python","Kotlin","BlueZ","AES-GCM"],out:"Blank SD → online in minutes",
   det:{p:"Pi devices shipped with no screen, keyboard or known network, and no reliable way to manage wired, Wi-Fi and cellular links after deployment.",b:["Kotlin / Jetpack Compose app; AES-GCM channel keyed by a per-device PIN, no pairing step","Go daemon with per-interface health checks; ModemManager and NetworkManager control","USB reset key, event log with backup/restore, fallback to a USB Bluetooth adapter","Device self-names from its MAC and turns Bluetooth off after setup","Documentation, flashing guide and flow diagrams"]},
   dg:{n:[["app",20,108,120,"ANDROID APP","Kotlin · Compose",1],["ble",195,108,120,"BLE GATT SVC","Python · BlueZ"],["go",355,108,130,"FAILOVER DAEMON","Go · health checks",1],["eth",515,30,110,"ETHERNET","priority 1"],["wifi",515,108,110,"WI-FI","priority 2"],["lte",515,186,110,"LTE","ModemManager"],["usb",195,200,120,"USB KEY / BT","reset · fallback"]],e:[["app","ble","AES-GCM"],["ble","go",""],["go","eth",""],["go","wifi",""],["go","lte",""],["usb","ble",""]]}},
- {id:"helios",cat:"iot",title:"HeliosNet Multi-Site Edge Network",kind:"Edge platform",desc:"Ubuntu gateways score five WAN links and fail over in 3–6 s. ESP32-S3 sensor nodes report over mTLS MQTT, with LoRa SOS and a central HQ dashboard.",
+ {id:"gw",cat:"iot",title:"ESP32 LTE Failover Gateway",media:{nda:"Client project under NDA: project name and keys are blurred. Full source code, design files and working materials are not shown.",video:"media/gw-demo.mp4",poster:"media/gw-demo-poster.jpg",steps:["Gateway + LoRa / ESP-NOW nodes","Open phone dashboard","Force LTE / mesh","Back to AUTO"],shots:[["media/gw-signin.webp","Password-protected dashboard"],["media/gw-uplink-mesh.webp","Uplink tiers, manual mesh"],["media/gw-uplink-auto.webp","Auto mode on wired WAN"],["media/gw-system.webp","Ethernet, battery and LTE status"],["media/gw-events.webp","Event log and mesh stats"],["media/gw-ota.webp","OTA update with rollback"],["media/gw-config.webp","AES-128 mesh key and config"]]},kind:"ESP32 · LTE · LoRa",desc:"A LILYGO T-SIM7600E-H (ESP32 + LTE) gateway with W5500 wired WAN, LTE backup and a LoRa / ESP-NOW mesh of Heltec LoRa 32 V3 and ESP32 nodes, switching uplinks automatically.",
+  tags:["ESP32","ESP-IDF","SIM7600E-H LTE","W5500 Ethernet","LoRa SX1262","ESP-NOW","AES-128","MQTT"],out:"3 uplinks, auto failover",
+  det:{p:"Remote sites lose connectivity when the wired link drops, cellular is not always available, and some sensors sit far beyond Wi-Fi range. The gateway had to pick the best uplink on its own and keep data safe until a link returns.",b:["Gateway: LILYGO T-SIM7600E-H (ESP32 + LTE modem) runs failover, NAT, the dashboard and the cloud link","Tier 1 W5500 SPI Ethernet WAN, Tier 2 SIM7600E-H LTE, Tier 3 long-range mesh","Heltec WiFi LoRa 32 V3 bridge (ESP32-S3 + SX1262, 915 MHz) relays LoRa to the gateway over ESP-NOW and back","Remote Heltec node sends battery and uptime over LoRa, out of Wi-Fi reach; an ESP32 WROOM node talks to the gateway directly over ESP-NOW","Supervisor health checks with debounce, hysteresis and a dwell timer; switch latency measured in ms via REST and a live dashboard","NAT/DHCP Wi-Fi access point, AES-128 encrypted mesh, authenticated MQTT with a priority store-and-forward queue","Password-protected dashboard and dual-partition OTA with forced rollback"]},
+  dg:{n:[["eth",20,30,125,"W5500 ETHERNET","SPI · tier 1"],["lte",20,108,125,"SIM7600E-H","LTE · tier 2"],["hr",20,186,125,"HELTEC NODE","remote · tier 3"],["gw",195,108,140,"T-SIM7600E-H","ESP32 gateway",1],["hb",195,186,140,"HELTEC BRIDGE","LoRa ↔ ESP-NOW"],["ap",385,30,120,"WI-FI AP","NAT · DHCP"],["mq",385,108,120,"MQTT CLOUD","store + forward",1],["wr",195,30,140,"WROOM NODE","ESP-NOW node"]],e:[["eth","gw",""],["lte","gw",""],["hr","hb","LoRa"],["hb","gw",""],["gw","ap",""],["gw","mq","auth"],["wr","gw",""]]}},
+ {id:"helios",cat:"iot",title:"Multi-Site Edge Network",kind:"Edge platform",desc:"Ubuntu gateways score five WAN links and fail over in 3–6 s. ESP32-S3 sensor nodes report over mTLS MQTT, with LoRa SOS and a central HQ dashboard.",
   tags:["Ubuntu","MQTT","mTLS / PKI","Docker","Tailscale","ESP-IDF","LoRa"],out:"3–6 s failover",
   det:{p:"Remote sites must stay online and monitored when the internet fails, and still raise an alarm when every link and gateway is down.",b:["Gateways (GMKtec M8S / Odroid H4) score Ethernet, Starlink, Wi-Fi, dual LTE and Wi-Fi HaLow","Certificate authority per site, per-node MQTT access rules, one-command enrolment, secret-free OTA","ESP32-S3 nodes: gas, CO₂, temperature/humidity, vibration, leak and GPS","LoRa SOS over Meshtastic works with no internet","Jetson Orin + local 3B LLM explains alerts (advisory only)","USB auto-installer or one command per node"]},
   dg:{n:[["sens",20,40,125,"SENSOR NODES","ESP32-S3 · ESP-IDF"],["jet",20,180,125,"JETSON AI","edge engine"],["gw",190,108,125,"GATEWAY","Ubuntu · Mosquitto",1],["wan",355,40,130,"WAN SCORER","5 links scored",1],["hq",355,180,125,"HQ DASHBOARD","via Tailscale"],["sos",515,108,110,"LORA SOS","Meshtastic"]],e:[["sens","gw","mTLS"],["jet","gw",""],["gw","wan","3–6 s"],["gw","hq","events"],["gw","sos",""]]}},
@@ -643,10 +677,6 @@ const PROJECTS=[
   tags:["AWS","CloudFormation","Systems Manager","Windows Server 2022","Active Directory","Group Policy"],out:"Domain as code",
   det:{p:"A company needed a repeatable, secure Active Directory on AWS without hand-configuring servers or exposing RDP.",b:["Domain controller and member servers provisioned by CloudFormation","Systems Manager automation for domain promotion and domain join","Password and lockout policy plus Group Policy applied automatically","Admin access through Session/Fleet Manager; no open RDP ports"]},
   dg:{n:[["cfn",20,40,130,"CLOUDFORMATION","template",1],["ssm",20,176,130,"SYSTEMS MANAGER","automation"],["dc",200,108,145,"DOMAIN CONTROLLER","Win Server 2022",1],["gpo",400,40,130,"GROUP POLICY","password · lockout"],["mem",400,176,130,"MEMBER SERVERS","auto domain-join"]],e:[["cfn","dc",""],["ssm","dc",""],["dc","gpo",""],["dc","mem",""]]}},
- {id:"pizzomat",cat:"automation",title:"Pizzomat v2.0 Robotic Pizza Kiosk",kind:"PLC + HMI",desc:"Delta PLC logic for a 204-pizza vending kiosk, plus an eight-screen Electron + React touch HMI in six languages, linked by an 80+ register Modbus TCP map.",
-  tags:["Delta AS228T","Structured Text","Modbus TCP","Electron","React"],out:"3 teams unblocked",
-  det:{p:"A kiosk that bakes, cuts and delivers on demand with no staff, with FIFO and cloud-booked inventory. No off-the-shelf solution existed.",b:["10-state master state machine, 4-channel PWM oven control, 3-axis servo sequencing","Cutter safety interlocks, prioritized alarm manager, HMI watchdog","Modbus Map v1.1 became the contract for the cloud, payment and mechanical teams","Verified on the Delta AS200 simulator"]},
-  dg:{n:[["hmi",20,40,120,"TOUCH HMI","Electron · React"],["cloud",20,180,120,"CLOUD · PAY","partner teams"],["map",185,108,125,"MODBUS MAP","80+ registers",1],["plc",355,108,125,"DELTA AS228T","10-state ST",1],["srv",515,30,110,"3-AXIS SERVO","sequencing"],["oven",515,108,110,"IR OVENS","PWM soft-start"],["cut",515,186,110,"CUTTER","interlocks"]],e:[["hmi","map",""],["cloud","map",""],["map","plc","TCP"],["plc","srv",""],["plc","oven",""],["plc","cut",""]]}},
  {id:"batch",cat:"automation",title:"Batch Mixing & Bottle Filling",kind:"CODESYS",desc:"A CODESYS machine that fills, heats, mixes and bottles on a conveyor, with recipes, latched alarms, interlocks and a 5-screen HMI, tested with fault injection.",
   tags:["CODESYS","IEC 61131-3 ST","HMI","PI control","Recipes"],out:"Verified before hardware",
   det:{p:"The machine had to run safely in auto and manual modes, with recipes and alarms an operator can understand.",b:["Batch sequence as a state machine; PI temperature control with anti-windup","3 editable recipes with validation; 10 latched alarms with acknowledge","Interlocks: no dry running, no overfill, over-temperature cut-off","Plant simulation with fault injection: jam a valve, trip the mixer, hit E-stop"]},
@@ -701,6 +731,7 @@ function go(i,fromHash){
   i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
   slides.forEach((s,j)=>{s.classList.toggle("active",j===i);s.classList.toggle("prev",j<i)});
   cur=i;const s=slides[i];s.scrollTop=0;
+  document.querySelectorAll(".slide video").forEach(v=>{if(!v.closest(".slide.active")){try{v.pause()}catch(e){}}else{const pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(()=>{})}});
   $("#cNum").textContent=pad(i+1);$("#cName").textContent=s.dataset.name.toUpperCase();
   $("#prevBtn").disabled=i===0;$("#nextBtn").disabled=i===slides.length-1;
   $$("#menuGrid button").forEach((b,j)=>b.setAttribute("aria-current",String(j===i)));
@@ -737,7 +768,7 @@ $("#menuBtn").onclick=openMenu;$("#menuClose").onclick=closeMenu;
     ctx.strokeStyle="rgba(255,255,255,.06)";ctx.lineWidth=1;for(let x=0;x<w;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
     ctx.fillStyle="#DADCD9";ctx.fillRect(24,26,112,26);ctx.fillStyle="#1F2022";ctx.font="700 12px 'IBM Plex Mono',monospace";ctx.fillText("MYSTERY / 01",33,44);
     ctx.fillStyle="#EDEDEA";ctx.textAlign="center";ctx.font=`italic 900 ${Math.round(w*.3)}px 'Inter Tight',Arial,sans-serif`;ctx.fillText("?",w/2,h*.56);
-    ctx.font="700 13px 'IBM Plex Mono',monospace";ctx.fillText("SCRATCH TO REVEAL",w/2,h*.66);ctx.fillStyle="#8D918F";ctx.font="700 10px 'IBM Plex Mono',monospace";ctx.fillText("SHAHID / ABOUT ME",w/2,h*.66+20);
+    ctx.font="700 13px 'IBM Plex Mono',monospace";ctx.fillText("SCRATCH TO REVEAL",w/2,h*.66);ctx.fillStyle="#8D918F";ctx.font="700 10px 'IBM Plex Mono',monospace";ctx.fillText("AXION / ABOUT ME",w/2,h*.66+20);
     ctx.fillStyle="#EDEDEA";ctx.fillRect(34,h-50,w-68,4);ctx.textAlign="start";
   }
   function pct(){const d=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=64){t++;if(d[i]===0)c++}return c/t}
@@ -811,7 +842,7 @@ function setFilt(k){filt=k;$$("#pfilt button").forEach(b=>b.setAttribute("aria-p
 function renderCarts(){
   const c=$("#carts");c.innerHTML="";
   vis().forEach(p=>{const i=PROJECTS.indexOf(p);const b=document.createElement("button");b.className="cart";b.dataset.id=p.id;b.setAttribute("aria-pressed",String(p.id===sel));
-    b.innerHTML=`<span class="rib"></span><span><small>SHAHID / ${pad(i+1)}</small><strong>${esc(p.title)}</strong><span class="st">${p.id===sel?"● LOADED":"▶ LOAD PROJECT"}</span></span>`;
+    b.innerHTML=`<span class="rib"></span><span><small>AXION / ${pad(i+1)}${p.media?'<span class="vid">▶ VIDEO</span>':""}</small><strong>${esc(p.title)}</strong><span class="st">${p.id===sel?"● LOADED":"▶ LOAD PROJECT"}</span></span>`;
     b.onclick=()=>selProj(p.id,true);c.appendChild(b)});
 }
 function selProj(id,scroll){
@@ -819,16 +850,35 @@ function selProj(id,scroll){
   $$(".cart").forEach(b=>{const on=b.dataset.id===id;b.setAttribute("aria-pressed",String(on));b.querySelector(".st").textContent=on?"● LOADED":"▶ LOAD PROJECT"});
   const P=$("#player");
   P.innerHTML=`<div class="pl-bar"><span>● ● ●</span><strong>PROJECT PLAYER / ${pad(i+1)}</strong><span>■</span></div>
-   <div class="screen">${diagram(p.dg)}<span class="cap">FIG. ${pad(i+1)}</span></div>
+   ${p.media?`<div class="pl-tabs" role="tablist"><button role="tab" data-v="video" aria-selected="true"><span class="dot"></span>VIDEO</button><button role="tab" data-v="shots" aria-selected="false">SCREENS · ${p.media.shots.length}</button><button role="tab" data-v="diagram" aria-selected="false">DIAGRAM</button></div>`:""}
+   <div class="screen" id="plScreen"></div>${p.media&&p.media.nda?`<div class="nda"><b>NDA</b><span>${esc(p.media.nda)}</span></div>`:""}
    <div class="pl-body swap"><small>${esc(CATS[p.cat])} · ${esc(p.kind)} / ${pad(i+1)}</small><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
    <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
    <div class="pl-act"><button class="btn" id="detBtn" aria-expanded="false" style="padding:12px 16px">View details <span aria-hidden="true">↓</span></button><span class="out">RESULT → ${esc(p.out)}</span></div>
    <div class="details" id="det"><h4>THE PROBLEM</h4><p style="font-size:13.5px;color:var(--ink-2);margin-top:4px">${esc(p.det.p)}</p><h4>WHAT I BUILT</h4><ul>${p.det.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
+  const view=v=>{
+    const sc=$("#plScreen");$$(".pl-tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
+    if(v==="video"){const m=p.media;sc.innerHTML=`<video src="${m.video}" poster="${m.poster}" muted loop playsinline autoplay controls preload="metadata" aria-label="Demo video: ${esc(p.title)}"></video><div class="steps">${m.steps.map((t,k)=>`<span><b>${pad(k+1)}</b>${esc(t)}</span>`).join("")}</div>`;const vd=sc.querySelector("video");vd.muted=true;const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}
+    else if(v==="shots"){sc.innerHTML=`<div class="shots">${p.media.shots.map(([src,cap],k)=>`<button data-shot="${k}" aria-label="Open screenshot: ${esc(cap)}"><img src="${src}" alt="${esc(cap)}" loading="lazy"><small>${pad(k+1)} / ${esc(cap)}</small></button>`).join("")}</div>`;sc.querySelectorAll("[data-shot]").forEach(b=>b.onclick=()=>openLb(p.media.shots,+b.dataset.shot))}
+    else{sc.innerHTML=`${diagram(p.dg)}<span class="cap">FIG. ${pad(i+1)}</span>`}
+  };
+  $$(".pl-tabs button").forEach(b=>b.onclick=()=>view(b.dataset.v));
+  view(p.media?"video":"diagram");
   $("#detBtn").onclick=e=>{const d=$("#det");const o=d.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",String(o))};
   if(scroll&&innerWidth<=1080)P.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
 }
 renderCarts();selProj(sel);
 document.addEventListener("click",e=>{const a=e.target.closest("[data-proj]");if(a){e.preventDefault();if(filt!=="all")setFilt("all");selProj(a.dataset.proj);go(byId("work"))}});
+
+/* ===================== LIGHTBOX ===================== */
+let lbList=[],lbI=0;
+function showLb(){const[src,cap]=lbList[lbI];$("#lbImg").src=src;$("#lbImg").alt=cap;$("#lbCap").textContent=`${pad(lbI+1)} / ${pad(lbList.length)} — ${cap}`}
+function openLb(list,i){lbList=list;lbI=i;showLb();$("#lb").classList.add("open");$("#lbX").focus()}
+function closeLb(){$("#lb").classList.remove("open")}
+const lbStep=d=>{lbI=(lbI+d+lbList.length)%lbList.length;showLb()};
+$("#lbX").onclick=closeLb;$("#lbP").onclick=()=>lbStep(-1);$("#lbN").onclick=()=>lbStep(1);
+$("#lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLb()});
+document.addEventListener("keydown",e=>{if(!$("#lb").classList.contains("open"))return;e.stopImmediatePropagation();e.preventDefault();if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")lbStep(1);if(e.key==="ArrowLeft")lbStep(-1)},true);
 
 /* ===================== CONTACT ===================== */
 $("#copyMail").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("engrr.shahidkhan@gmail.com");b.textContent="COPIED ✓"}catch(err){b.textContent="SELECT & COPY"}setTimeout(()=>b.textContent="COPY",1800)};
